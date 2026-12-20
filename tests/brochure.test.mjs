@@ -8,11 +8,11 @@ import { createServer } from "../server.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-test("brochure.json defines 19 deduplicated sections with existing assets", () => {
+test("brochure.json defines 17 borderless sections with existing assets", () => {
   const dataPath = path.join(ROOT, "public/data/brochure.json");
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
-  assert.equal(data.pages.length, 19);
+  assert.equal(data.pages.length, 17);
   assert.ok(data.pdfUrl.startsWith("/downloads/"));
 
   const pdfFile = path.join(ROOT, "public", data.pdfUrl);
@@ -21,7 +21,6 @@ test("brochure.json defines 19 deduplicated sections with existing assets", () =
   for (const [idx, page] of data.pages.entries()) {
     assert.equal(page.page, idx + 1);
     assert.ok(page.title.length > 0);
-    assert.ok(Array.isArray(page.sections) && page.sections.length > 0);
     const assetPath = page.image || page.thumb;
     assert.ok(assetPath, `Missing image/thumb for page ${page.id}`);
     const imgFile = path.join(ROOT, "public", assetPath);
@@ -46,7 +45,7 @@ test("HTTP server serves index, healthz, page images, and blocks traversal", asy
     const html = await homeRes.text();
     assert.match(html, /Rima's Odissi Rangapravesh/);
 
-    const imgRes = await fetch(`${baseUrl}/pages/fold-01.png`);
+    const imgRes = await fetch(`${baseUrl}/images/photo-cover.png`);
     assert.equal(imgRes.status, 200);
     assert.equal(imgRes.headers.get("content-type"), "image/png");
 

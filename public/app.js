@@ -201,16 +201,8 @@ function paginateAll() {
   const result = [];
 
   for (const sec of state.data.pages) {
-    if (sec.kind === "image") {
-      result.push({
-        kind: "image",
-        sourceId: sec.id,
-        label: sec.label,
-        title: sec.title,
-        theme: sec.theme || "dark",
-        image: sec.image,
-        alt: sec.alt
-      });
+    if (sec.kind === "cover" || sec.kind === "hero") {
+      result.push({ ...sec, sourceId: sec.id });
       continue;
     }
 
@@ -226,6 +218,7 @@ function paginateAll() {
         label: part === 1 ? sec.label : `${sec.label} (${part})`,
         title: sec.title,
         kicker: sec.kicker,
+        lotus: sec.lotus || null,
         blocks: currentBlocks
       });
       currentBlocks = [];
@@ -331,14 +324,33 @@ function renderBook() {
     }
     figure.style.margin = "0";
 
-    if (pageObj.kind === "image") {
-      figure.classList.add(pageObj.theme === "light" ? "theme-light" : "theme-dark");
-      const img = document.createElement("img");
-      img.src = pageObj.image;
-      img.alt = pageObj.alt;
-      img.loading = "eager";
-      img.draggable = false;
-      figure.appendChild(img);
+    if (pageObj.kind === "cover") {
+      figure.classList.add("book-page-cover");
+      figure.innerHTML = `
+        <div class="cover-top">
+          <div>
+            <p class="cover-kicker">${pageObj.kicker}</p>
+            <h2 class="cover-title">${pageObj.heading}</h2>
+            <p class="cover-sub">${pageObj.sub}</p>
+          </div>
+          <img class="cover-emblem" src="${pageObj.emblem}" alt="" />
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="${pageObj.image}" alt="${pageObj.alt}" draggable="false" />
+        </div>
+      `;
+    } else if (pageObj.kind === "hero") {
+      figure.classList.add("book-page-hero");
+      figure.innerHTML = `
+        <div class="hero-header">
+          <p class="hero-kicker">${pageObj.kicker}</p>
+          <h2 class="hero-title">${pageObj.heading}</h2>
+          ${pageObj.sub ? `<p class="hero-sub">${pageObj.sub}</p>` : ""}
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="${pageObj.image}" alt="${pageObj.alt}" draggable="false" />
+        </div>
+      `;
     } else {
       figure.classList.add("book-page-text");
       figure.style.setProperty("--text-scale", String(scale));
@@ -346,6 +358,13 @@ function renderBook() {
       body.className = "text-page-body";
       for (const block of pageObj.blocks) {
         body.appendChild(renderBlockElement(block));
+      }
+      if (pageObj.lotus && !pageObj.label.includes("(")) {
+        const lotusImg = document.createElement("img");
+        lotusImg.className = "text-lotus";
+        lotusImg.src = pageObj.lotus;
+        lotusImg.alt = "";
+        body.appendChild(lotusImg);
       }
       const footer = document.createElement("div");
       footer.className = "text-page-footer";
@@ -559,7 +578,7 @@ function bindEvents() {
 }
 
 async function init() {
-  const res = await fetch("/data/brochure.json");
+  const res = await fetch("/data/brochure.json?v=6", { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load brochure.json (${res.status})`);
   state.data = await res.json();
   buildNavigation();

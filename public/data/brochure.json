@@ -11,67 +11,27 @@
   "pages": [
     {
       "page": 1,
-      "id": "cover-title",
-      "kind": "image",
+      "id": "cover",
+      "kind": "cover",
       "label": "Cover",
       "title": "Welcome to Rima's Odissi Rangapravesh",
-      "image": "/pages/fold-01.png",
-      "theme": "dark",
-      "alt": "Cover title fold reading Welcome to Rima's Odissi Rangapravesh.",
-      "sections": [
-        {
-          "heading": "Welcome to Rima's Odissi Rangapravesh",
-          "paragraphs": [
-            "Official digital recital brochure for Rima Bhattacharjee's Odissi Rangapravesh under Guru Smt. Supradipta Datta, Artistic Director of Kalaangan School of Odissi."
-          ]
-        }
-      ]
+      "kicker": "Welcome to",
+      "heading": "Rima’s Odissi",
+      "sub": "Rangapravesh",
+      "image": "/images/photo-cover.png",
+      "emblem": "/images/emblem-jagannath.png",
+      "alt": "Rima Bhattacharjee in classical Odissi costume with Lord Jagannath emblem."
     },
     {
       "page": 2,
-      "id": "cover-portrait",
-      "kind": "image",
-      "label": "Portrait",
-      "title": "Rima Bhattacharjee — Odissi Exponent",
-      "image": "/pages/fold-02.png",
-      "theme": "dark",
-      "alt": "Full-length portrait of Rima Bhattacharjee in red and black classical Odissi costume.",
-      "sections": [
-        {
-          "heading": "Rima Bhattacharjee",
-          "paragraphs": [
-            "Senior disciple of Guru Smt. Supradipta Datta at Kalaangan School of Odissi."
-          ]
-        }
-      ]
-    },
-    {
-      "page": 3,
-      "id": "jagannath-emblem",
-      "kind": "image",
-      "label": "Emblem",
-      "title": "Lord Jagannath — Sacred Emblem",
-      "image": "/pages/fold-03.png",
-      "theme": "light",
-      "alt": "Traditional Lord Jagannath emblem on warm ivory background.",
-      "sections": [
-        {
-          "heading": "Sacred Offering",
-          "paragraphs": [
-            "Odissi originated as a sacred offering in the temples of Lord Jagannath in Puri, Odisha."
-          ]
-        }
-      ]
-    },
-    {
-      "page": 4,
       "id": "repertoire-list",
       "kind": "text",
       "label": "Repertoire",
       "title": "Repertoire — An Evening of Dance",
-      "thumb": "/pages/fold-04.png",
+      "thumb": "/images/emblem-lotus.png",
       "theme": "light",
       "kicker": "REPERTOIRE",
+      "lotus": "/images/emblem-lotus.png",
       "sections": [
         {
           "heading": "An evening of dance",
@@ -82,43 +42,29 @@
             { "name": "Pallavi", "sub": "HANSADHWANI" },
             { "name": "Ashtapadi", "sub": "CHANDANA CHARCHITA" },
             { "name": "Mokshya Mangalam", "sub": "ŚVETĀŚVATARA" }
-          ],
-          "paragraphs": [
-            "1. Mangalacharan (Matangi)",
-            "2. Pallavi (Bageshree)",
-            "3. Abhinaya (Prana Sangini Re)",
-            "4. Pallavi (Hansadhwani)",
-            "5. Ashtapadi (Chandana Charchita)",
-            "6. Mokshya Mangalam (Śvetāśvatara)"
           ]
         }
       ]
     },
     {
-      "page": 5,
+      "page": 3,
       "id": "art-form-cover",
-      "kind": "image",
+      "kind": "hero",
       "label": "The Art Form",
       "title": "The Art Form — Odissi",
-      "image": "/pages/fold-07.png",
-      "theme": "dark",
-      "alt": "The Art Form Odissi title panel with Rima Bhattacharjee in Tribhangi posture.",
-      "sections": [
-        {
-          "heading": "The Art Form: Odissi",
-          "paragraphs": [
-            "A classical dance tradition steeped in over two millennia of history from Odisha, India."
-          ]
-        }
-      ]
+      "kicker": "THE ART FORM",
+      "heading": "Odissi",
+      "sub": "A classical dance tradition steeped in over two millennia of history",
+      "image": "/images/photo-art-form.png",
+      "alt": "Rima Bhattacharjee in Tribhangi posture."
     },
     {
-      "page": 6,
+      "page": 4,
       "id": "ancient-tradition",
       "kind": "text",
       "label": "Tradition",
       "title": "An Ancient Tradition",
-      "thumb": "/pages/fold-08.png",
+      "thumb": "/images/emblem-jagannath.png",
       "theme": "light",
       "kicker": "AN ANCIENT TRADITION",
       "sections": [
@@ -132,12 +78,12 @@
       ]
     },
     {
-      "page": 7,
+      "page": 5,
       "id": "language-of-odissi",
       "kind": "text",
       "label": "Language",
       "title": "The Language of Odissi",
-      "thumb": "/pages/fold-09.png",
+      "thumb": "/images/photo-art-form.png",
       "theme": "light",
       "kicker": "THE LANGUAGE OF ODISSI",
       "sections": [
@@ -151,30 +97,24 @@
       ]
     },
     {
-      "page": 8,
+      "page": 6,
       "id": "guru-portrait",
-      "kind": "image",
+      "kind": "hero",
       "label": "Guru",
       "title": "Guru — Smt. Supradipta Datta",
-      "image": "/pages/fold-10.png",
-      "theme": "dark",
-      "alt": "Guru Smt. Supradipta Datta title fold with photo.",
-      "sections": [
-        {
-          "heading": "Smt. Supradipta Datta",
-          "paragraphs": [
-            "Artistic Director, Kalaangan School of Odissi."
-          ]
-        }
-      ]
+      "kicker": "GURU",
+      "heading": "Smt. Supradipta Datta",
+      "sub": "Artistic Director, Kalaangan School of Odissi",
+      "image": "/images/photo-guru.png",
+      "alt": "Guru Smt. Supradipta Datta and disciple Rima Bhattacharjee."
     },
     {
-      "page": 9,
+      "page": 7,
       "id": "about-the-guru",
       "kind": "text",
       "label": "About Guru",
       "title": "About the Guru",
-      "thumb": "/pages/fold-11.png",
+      "thumb": "/images/photo-guru.png",
       "theme": "light",
       "kicker": "ABOUT THE GURU",
       "sections": [
@@ -188,14 +128,15 @@
       ]
     },
     {
-      "page": 10,
+      "page": 8,
       "id": "kalaangan-school",
       "kind": "text",
       "label": "Kalaangan",
       "title": "Kalaangan School of Odissi",
-      "thumb": "/pages/fold-12.png",
+      "thumb": "/images/emblem-lotus.png",
       "theme": "light",
       "kicker": "KALAANGAN SCHOOL OF ODISSI",
+      "lotus": "/images/emblem-lotus.png",
       "sections": [
         {
           "heading": "",
@@ -207,30 +148,24 @@
       ]
     },
     {
-      "page": 11,
+      "page": 9,
       "id": "disciple-portrait",
-      "kind": "image",
+      "kind": "hero",
       "label": "Disciple",
       "title": "Disciple — Rima Bhattacharjee",
-      "image": "/pages/fold-13.png",
-      "theme": "dark",
-      "alt": "Disciple Rima Bhattacharjee title fold with dance photo.",
-      "sections": [
-        {
-          "heading": "Rima Bhattacharjee",
-          "paragraphs": [
-            "Senior student of Kalaangan School of Odissi."
-          ]
-        }
-      ]
+      "kicker": "DISCIPLE",
+      "heading": "Rima Bhattacharjee",
+      "sub": "Senior Disciple, Kalaangan School of Odissi",
+      "image": "/images/photo-disciple.png",
+      "alt": "Rima Bhattacharjee in green and magenta classical Odissi costume."
     },
     {
-      "page": 12,
+      "page": 10,
       "id": "about-the-disciple",
       "kind": "text",
       "label": "About Disciple",
       "title": "About the Disciple",
-      "thumb": "/pages/fold-14.png",
+      "thumb": "/images/photo-disciple.png",
       "theme": "light",
       "kicker": "ABOUT THE DISCIPLE",
       "sections": [
@@ -245,12 +180,12 @@
       ]
     },
     {
-      "page": 13,
+      "page": 11,
       "id": "training-performance",
       "kind": "text",
       "label": "Training",
       "title": "Training & Performance",
-      "thumb": "/pages/fold-15.png",
+      "thumb": "/images/emblem-lotus.png",
       "theme": "light",
       "kicker": "TRAINING & PERFORMANCE",
       "sections": [
@@ -265,12 +200,12 @@
       ]
     },
     {
-      "page": 14,
+      "page": 12,
       "id": "repertoire-fold-1",
       "kind": "text",
       "label": "Pieces 1–2",
       "title": "Mangalacharan & Pallavi (Bageshree)",
-      "thumb": "/pages/fold-16.png",
+      "thumb": "/images/emblem-lotus.png",
       "theme": "light",
       "kicker": "REPERTOIRE · PART ONE",
       "sections": [
@@ -303,12 +238,12 @@
       ]
     },
     {
-      "page": 15,
+      "page": 13,
       "id": "repertoire-fold-2",
       "kind": "text",
       "label": "Pieces 3–4",
       "title": "Abhinaya & Pallavi (Hansadhwani)",
-      "thumb": "/pages/fold-17.png",
+      "thumb": "/images/emblem-lotus.png",
       "theme": "light",
       "kicker": "REPERTOIRE · PART TWO",
       "sections": [
@@ -341,12 +276,12 @@
       ]
     },
     {
-      "page": 16,
+      "page": 14,
       "id": "repertoire-fold-3",
       "kind": "text",
       "label": "Pieces 5–6",
       "title": "Ashtapadi & Mokshya Mangalam",
-      "thumb": "/pages/fold-18.png",
+      "thumb": "/images/emblem-lotus.png",
       "theme": "light",
       "kicker": "REPERTOIRE · PART THREE",
       "sections": [
@@ -379,30 +314,24 @@
       ]
     },
     {
-      "page": 17,
+      "page": 15,
       "id": "gratitude-cover",
-      "kind": "image",
+      "kind": "hero",
       "label": "Gratitude",
       "title": "With Gratitude — Thank You",
-      "image": "/pages/fold-19.png",
-      "theme": "dark",
-      "alt": "With Gratitude Thank you title fold with dancer photo.",
-      "sections": [
-        {
-          "heading": "With Gratitude — Thank You",
-          "paragraphs": [
-            "Closing acknowledgments from Rima Bhattacharjee."
-          ]
-        }
-      ]
+      "kicker": "WITH GRATITUDE",
+      "heading": "Thank you",
+      "sub": "For your presence, blessings, and support",
+      "image": "/images/photo-gratitude.png",
+      "alt": "Rima Bhattacharjee in classical Odissi closing pose."
     },
     {
-      "page": 18,
+      "page": 16,
       "id": "gratitude-gurus",
       "kind": "text",
       "label": "Thanks I",
       "title": "Gratitude to Audience & Gurus",
-      "thumb": "/pages/fold-20.png",
+      "thumb": "/images/photo-gratitude.png",
       "theme": "light",
       "kicker": "WITH GRATITUDE",
       "sections": [
@@ -417,14 +346,15 @@
       ]
     },
     {
-      "page": 19,
+      "page": 17,
       "id": "gratitude-family",
       "kind": "text",
       "label": "Thanks II",
       "title": "Gratitude to Family & Friends",
-      "thumb": "/pages/fold-21.png",
+      "thumb": "/images/emblem-lotus.png",
       "theme": "light",
       "kicker": "FAMILY & FRIENDS",
+      "lotus": "/images/emblem-lotus.png",
       "sections": [
         {
           "heading": "",
