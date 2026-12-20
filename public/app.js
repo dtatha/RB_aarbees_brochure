@@ -103,7 +103,7 @@ function buildSectionBlocks(sectionData) {
 function renderBlockElement(block) {
   if (block.type === "kicker") {
     const p = document.createElement("p");
-    p.className = "text-kicker";
+    p.className = block.spaced ? "text-kicker text-kicker-spaced" : "text-kicker";
     p.textContent = block.text;
     return p;
   }
@@ -200,31 +200,41 @@ function paginateAll() {
   const { probe, body, maxHeight } = measurePageBox();
   const result = [];
 
+  let currentBlocks = [];
+  let currentSourceIds = [];
+  let currentTitle = "";
+  let currentKicker = "";
+  let currentLotus = null;
+
+  const flushPage = () => {
+    if (currentBlocks.length === 0) return;
+    result.push({
+      kind: "text",
+      sourceId: currentSourceIds[0],
+      sourceIds: [...new Set(currentSourceIds)],
+      label: currentTitle,
+      title: currentTitle,
+      kicker: currentKicker,
+      lotus: currentLotus,
+      blocks: currentBlocks
+    });
+    currentBlocks = [];
+    currentSourceIds = [];
+    currentLotus = null;
+    body.innerHTML = "";
+  };
+
   for (const sec of state.data.pages) {
     if (sec.kind === "cover" || sec.kind === "hero") {
-      result.push({ ...sec, sourceId: sec.id });
+      flushPage();
+      result.push({ ...sec, sourceId: sec.id, sourceIds: [sec.id] });
       continue;
     }
 
     const queue = buildSectionBlocks(sec);
-    let currentBlocks = [];
-    let part = 1;
-
-    const flushPage = () => {
-      if (currentBlocks.length === 0) return;
-      result.push({
-        kind: "text",
-        sourceId: sec.id,
-        label: part === 1 ? sec.label : `${sec.label} (${part})`,
-        title: sec.title,
-        kicker: sec.kicker,
-        lotus: sec.lotus || null,
-        blocks: currentBlocks
-      });
-      currentBlocks = [];
-      body.innerHTML = "";
-      part += 1;
-    };
+    if (currentBlocks.length > 0 && queue.length > 0 && queue[0].type === "kicker") {
+      queue[0] = { ...queue[0], spaced: true };
+    }
 
     while (queue.length > 0) {
       const next = queue.shift();
@@ -233,6 +243,10 @@ function paginateAll() {
 
       if (body.scrollHeight <= maxHeight + 1) {
         currentBlocks.push(next);
+        currentSourceIds.push(sec.id);
+        currentTitle = currentTitle || sec.title;
+        currentKicker = sec.kicker || currentKicker;
+        if (sec.lotus) currentLotus = sec.lotus;
         continue;
       }
 
@@ -242,7 +256,10 @@ function paginateAll() {
         const split = splitParagraphToFit(body, maxHeight, next.text);
         if (split && split.head.length > 20) {
           currentBlocks.push({ type: "para", text: split.head });
+          currentSourceIds.push(sec.id);
           flushPage();
+          currentTitle = sec.title;
+          currentKicker = sec.kicker || "";
           if (sec.kicker) {
             queue.unshift({ type: "kicker", text: `${sec.kicker} (CONT.)` });
           }
@@ -258,26 +275,31 @@ function paginateAll() {
           const split = splitParagraphToFit(body, maxHeight, next.text);
           if (split && split.head) {
             currentBlocks.push({ type: "para", text: split.head });
+            currentSourceIds.push(sec.id);
             flushPage();
             if (split.tail) queue.unshift({ type: "para", text: split.tail });
             continue;
           }
         }
         currentBlocks.push(next);
+        currentSourceIds.push(sec.id);
         flushPage();
       } else {
         flushPage();
+        currentTitle = sec.title;
+        currentKicker = sec.kicker || "";
         if (sec.kicker && next.type !== "kicker") {
-          currentBlocks.push({ type: "kicker", text: `${sec.kicker} (CONT.)` });
-          body.appendChild(renderBlockElement(currentBlocks[0]));
+          const contKicker = { type: "kicker", text: `${sec.kicker} (CONT.)` };
+          currentBlocks.push(contKicker);
+          currentSourceIds.push(sec.id);
+          body.appendChild(renderBlockElement(contKicker));
         }
-        queue.unshift(next);
+        queue.unshift({ ...next, spaced: false });
       }
     }
-
-    flushPage();
   }
 
+  flushPage();
   document.body.removeChild(probe);
   state.paginatedPages = result.map((p, idx) => ({ ...p, page: idx + 1 }));
 }
@@ -393,7 +415,11 @@ function renderBook() {
   els.modeLabel.textContent = effectiveMode === "spread" ? "Spread" : "Single";
   els.zoomLabel.textContent = `${Math.round(scale * 100)}%`;
 
-  const activeSources = new Set(visible.map((n) => pages[n - 1].sourceId));
+  const activeSources = new Set();
+  visible.forEach((n) => {
+    const p = pages[n - 1];
+    (p.sourceIds || [p.sourceId]).forEach((id) => activeSources.add(id));
+  });
   document.querySelectorAll(".toc-item").forEach((item) => {
     item.classList.toggle("active", activeSources.has(item.dataset.sourceId));
   });
@@ -411,7 +437,9 @@ function goToPage(targetPage, direction = null) {
 }
 
 function goToSource(sourceId) {
-  const match = state.paginatedPages.find((p) => p.sourceId === sourceId);
+  const match = state.paginatedPages.find(
+    (p) => p.sourceId === sourceId || (p.sourceIds && p.sourceIds.includes(sourceId))
+  );
   if (match) goToPage(match.page);
 }
 
