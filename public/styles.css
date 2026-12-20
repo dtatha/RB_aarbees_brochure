@@ -141,7 +141,6 @@ body {
   aspect-ratio: 5 / 7;
   max-width: 100%;
   background: #141414;
-  box-shadow: var(--shadow-book);
   overflow: hidden;
   user-select: none;
   cursor: pointer;
@@ -173,27 +172,9 @@ body {
   border-radius: 6px;
 }
 
-/* Book spine shadow in spread mode */
-.book-spread.is-spread .book-page-left::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 26px;
-  height: 100%;
-  background: linear-gradient(to left, rgba(0, 0, 0, 0.28), transparent);
-  pointer-events: none;
-}
-
-.book-spread.is-spread .book-page-right::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 26px;
-  height: 100%;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.22), transparent);
-  pointer-events: none;
+/* Clean center gutter hairline in spread mode */
+.book-spread.is-spread .book-page-left {
+  border-right: 1px solid rgba(128, 128, 128, 0.22);
 }
 
 .book-page img {
