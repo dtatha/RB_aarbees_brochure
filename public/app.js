@@ -328,14 +328,13 @@ function renderBook() {
       figure.classList.add("book-page-cover");
       figure.innerHTML = `
         <div class="cover-top">
-          <div>
-            <p class="cover-kicker">${pageObj.kicker}</p>
-            <h2 class="cover-title">${pageObj.heading}</h2>
-            <p class="cover-sub">${pageObj.sub}</p>
-          </div>
           <img class="cover-emblem" src="${pageObj.emblem}" alt="" />
+          <p class="cover-kicker">${pageObj.kicker}</p>
+          <h2 class="cover-title">${pageObj.heading}</h2>
+          <p class="cover-sub">${pageObj.sub}</p>
+          <span class="cover-rule" aria-hidden="true"></span>
         </div>
-        <div class="hero-photo-wrap">
+        <div class="cover-photo-wrap">
           <img src="${pageObj.image}" alt="${pageObj.alt}" draggable="false" />
         </div>
       `;
