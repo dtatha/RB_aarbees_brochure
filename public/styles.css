@@ -254,7 +254,7 @@ body {
   flex-shrink: 0;
 }
 
-.cover-emblem {
+.book-page .cover-emblem {
   width: 0.5in;
   height: 0.5in;
   border-radius: 50%;
@@ -354,7 +354,7 @@ body {
   display: block;
 }
 
-.text-lotus {
+.book-page .text-lotus {
   width: 58px;
   height: 58px;
   object-fit: contain;
