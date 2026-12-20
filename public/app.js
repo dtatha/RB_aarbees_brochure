@@ -60,22 +60,27 @@ function getTextScale() {
 }
 
 function measurePageBox() {
+  const spread = document.createElement("div");
+  spread.className = `book-spread ${getEffectiveMode() === "spread" ? "is-spread" : "is-single"}`;
+  spread.style.position = "fixed";
+  spread.style.left = "-9999px";
+  spread.style.top = "0";
+  spread.style.visibility = "hidden";
+  spread.style.pointerEvents = "none";
+
   const probe = document.createElement("div");
   probe.className = "book-page book-page-text";
-  probe.style.position = "fixed";
-  probe.style.left = "-9999px";
-  probe.style.top = "0";
-  probe.style.visibility = "hidden";
   probe.style.setProperty("--text-scale", String(getTextScale()));
 
   const body = document.createElement("div");
   body.className = "text-page-body";
 
   probe.appendChild(body);
-  document.body.appendChild(probe);
+  spread.appendChild(probe);
+  document.body.appendChild(spread);
 
   const rect = body.getBoundingClientRect();
-  return { probe, body, maxHeight: rect.height || 560 };
+  return { probe: spread, body, maxHeight: Math.floor(rect.height || 560) - 4 };
 }
 
 function buildSectionBlocks(sectionData) {
@@ -104,6 +109,9 @@ function buildSectionBlocks(sectionData) {
       blocks.push({ type: "credits", rows: sec.credits });
       blocks.push({ type: "rule-dark" });
     }
+  }
+  if (sectionData.lotus) {
+    blocks.push({ type: "lotus", src: sectionData.lotus });
   }
   return blocks;
 }
@@ -171,6 +179,13 @@ function renderBlockElement(block) {
     div.appendChild(sub);
     return div;
   }
+  if (block.type === "lotus") {
+    const img = document.createElement("img");
+    img.className = "text-lotus";
+    img.src = block.src;
+    img.alt = "";
+    return img;
+  }
   return document.createElement("div");
 }
 
@@ -187,7 +202,7 @@ function splitParagraphToFit(bodyEl, maxHeight, text) {
   while (low <= high) {
     const mid = Math.floor((low + high) / 2);
     temp.textContent = words.slice(0, mid).join(" ");
-    if (bodyEl.scrollHeight <= maxHeight + 1) {
+    if (bodyEl.scrollHeight <= maxHeight) {
       best = mid;
       low = mid + 1;
     } else {
@@ -249,12 +264,11 @@ function paginateAll() {
       const el = renderBlockElement(next);
       body.appendChild(el);
 
-      if (body.scrollHeight <= maxHeight + 1) {
+      if (body.scrollHeight <= maxHeight) {
         currentBlocks.push(next);
         currentSourceIds.push(sec.id);
         currentTitle = currentTitle || sec.title;
         currentKicker = sec.kicker || currentKicker;
-        if (sec.lotus) currentLotus = sec.lotus;
         continue;
       }
 
@@ -378,13 +392,6 @@ function renderBook() {
       body.className = "text-page-body";
       for (const block of pageObj.blocks) {
         body.appendChild(renderBlockElement(block));
-      }
-      if (pageObj.lotus && !pageObj.label.includes("(")) {
-        const lotusImg = document.createElement("img");
-        lotusImg.className = "text-lotus";
-        lotusImg.src = pageObj.lotus;
-        lotusImg.alt = "";
-        body.appendChild(lotusImg);
       }
       figure.appendChild(body);
     }
@@ -631,18 +638,22 @@ function bindEvents() {
   }, { passive: true });
 
   let resizeTimer = null;
-  window.addEventListener("resize", () => {
+  const handleViewportResize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
       paginateAll();
       if (activeSourceId) {
-        const match = state.paginatedPages.find((p) => p.sourceId === activeSourceId);
+        const match = state.paginatedPages.find(
+          (p) => p.sourceId === activeSourceId || (p.sourceIds && p.sourceIds.includes(activeSourceId))
+        );
         if (match) state.currentPage = match.page;
       }
       renderBook();
     }, 120);
-  });
+  };
+  window.addEventListener("resize", handleViewportResize);
+  window.visualViewport?.addEventListener("resize", handleViewportResize);
 }
 
 async function init() {
@@ -650,10 +661,24 @@ async function init() {
   if (!res.ok) throw new Error(`Failed to load brochure.json (${res.status})`);
   state.data = await res.json();
   buildNavigation();
+  if (document.fonts?.ready) {
+    await document.fonts.ready;
+  }
   paginateAll();
   state.currentPage = parseHashPage(state.paginatedPages.length);
   bindEvents();
   renderBook();
+  document.fonts?.addEventListener?.("loadingdone", () => {
+    const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
+    paginateAll();
+    if (activeSourceId) {
+      const match = state.paginatedPages.find(
+        (p) => p.sourceId === activeSourceId || (p.sourceIds && p.sourceIds.includes(activeSourceId))
+      );
+      if (match) state.currentPage = match.page;
+    }
+    renderBook();
+  });
 }
 
 init().catch((err) => {
