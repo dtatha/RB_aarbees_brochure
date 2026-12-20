@@ -7,7 +7,8 @@ const state = {
   currentPage: 1,
   mode: window.innerWidth >= SPREAD_BREAKPOINT ? "spread" : "single",
   scaleIndex: 0,
-  direction: "next"
+  direction: "next",
+  immersive: false
 };
 
 const els = {
@@ -385,12 +386,29 @@ function renderBook() {
       figure.appendChild(footer);
     }
 
-    // Natural book tap-left / tap-right page turning
+    // Natural book tap-left / tap-right page turning, with double-tap fullscreen
+    let tapTimer = null;
+    let lastTapTime = 0;
+
     figure.addEventListener("click", (e) => {
+      const now = Date.now();
+      const delta = now - lastTapTime;
+      lastTapTime = now;
+
+      if (delta > 0 && delta < 280) {
+        clearTimeout(tapTimer);
+        tapTimer = null;
+        toggleFullScreen();
+        return;
+      }
+
       const rect = figure.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / rect.width;
-      if (relX < 0.3) stepPage(-1);
-      else if (relX > 0.7) stepPage(1);
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => {
+        if (relX < 0.3) stepPage(-1);
+        else if (relX > 0.7) stepPage(1);
+      }, 240);
     });
 
     els.bookSpread.appendChild(figure);
@@ -483,6 +501,28 @@ function closeToc() {
   els.tocDrawer.setAttribute("aria-hidden", "true");
   els.tocToggle.setAttribute("aria-expanded", "false");
   els.tocBackdrop.hidden = true;
+}
+
+function toggleFullScreen() {
+  state.immersive = !state.immersive;
+  document.body.classList.toggle("is-immersive", state.immersive);
+
+  if (state.immersive) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    showToast("Full screen · Double-tap to exit");
+  } else if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+
+  const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
+  paginateAll();
+  if (activeSourceId) {
+    const match = state.paginatedPages.find(
+      (p) => p.sourceId === activeSourceId || (p.sourceIds && p.sourceIds.includes(activeSourceId))
+    );
+    if (match) state.currentPage = match.page;
+  }
+  renderBook();
 }
 
 function cycleTextSize() {

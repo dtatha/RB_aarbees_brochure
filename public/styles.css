@@ -752,3 +752,31 @@ body {
     padding: 6px 7px;
   }
 }
+
+/* Immersive Full-Screen Mode (works on iPhone Safari + Desktop) */
+body.is-immersive .topbar,
+body.is-immersive .bottombar {
+  display: none;
+}
+
+body.is-immersive .app-shell {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+body.is-immersive .book-stage {
+  padding: 0;
+}
+
+body.is-immersive .book-page {
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+
+@media (max-width: 960px) {
+  body.is-immersive .book-page {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+  }
+}
