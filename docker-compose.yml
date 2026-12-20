@@ -1,0 +1,17 @@
+services:
+  rb-aarbees-brochure:
+    build: .
+    container_name: rb-aarbees-brochure
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "8082:8082"
+    environment:
+      - PORT=8082
+      - HOST=0.0.0.0
+    networks:
+      - wyse_net
+
+networks:
+  wyse_net:
+    external: true
