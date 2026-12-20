@@ -80,7 +80,12 @@ function measurePageBox() {
   document.body.appendChild(spread);
 
   const rect = body.getBoundingClientRect();
-  return { probe: spread, body, maxHeight: Math.floor(rect.height || 560) - 4 };
+  const maxHeight = Math.floor(rect.height || 560) - 6;
+  // Measure true content height rather than stretched flex container height
+  body.style.flex = "none";
+  body.style.height = "auto";
+  body.style.overflow = "visible";
+  return { probe: spread, body, maxHeight };
 }
 
 function buildSectionBlocks(sectionData) {
@@ -289,6 +294,11 @@ function paginateAll() {
         }
       }
 
+      if (next.type === "lotus" && currentBlocks.length === 0) {
+        // Never create a page containing only a decorative lotus
+        continue;
+      }
+
       if (currentBlocks.length === 0) {
         if (next.type === "para") {
           const split = splitParagraphToFit(body, maxHeight, next.text);
@@ -304,10 +314,31 @@ function paginateAll() {
         currentSourceIds.push(sec.id);
         flushPage();
       } else {
+        if (next.type === "lotus") {
+          // Skip decorative lotus if it doesn't fit on the current page
+          continue;
+        }
+        // Prevent trailing kicker/heading/rule from sitting orphaned at page bottom
+        const carry = [];
+        let keepUntil = currentBlocks.length - 1;
+        while (
+          keepUntil >= 0 &&
+          ["kicker", "heading", "rule"].includes(currentBlocks[keepUntil].type)
+        ) {
+          keepUntil -= 1;
+        }
+        if (keepUntil >= 0 && keepUntil < currentBlocks.length - 1) {
+          while (currentBlocks.length - 1 > keepUntil) {
+            carry.unshift(currentBlocks.pop());
+          }
+        }
         flushPage();
         currentTitle = sec.title;
         currentKicker = sec.kicker || "";
         queue.unshift({ ...next, spaced: false });
+        for (let i = carry.length - 1; i >= 0; i -= 1) {
+          queue.unshift({ ...carry[i], spaced: false });
+        }
       }
     }
   }
