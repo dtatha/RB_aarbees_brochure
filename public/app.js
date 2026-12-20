@@ -8,7 +8,7 @@ const state = {
   mode: window.innerWidth >= SPREAD_BREAKPOINT ? "spread" : "single",
   scaleIndex: 0,
   direction: "next",
-  immersive: false
+  immersive: true
 };
 
 const els = {
@@ -510,8 +510,11 @@ function toggleFullScreen() {
   if (state.immersive) {
     document.documentElement.requestFullscreen?.().catch(() => {});
     showToast("Full screen · Double-tap to exit");
-  } else if (document.fullscreenElement) {
-    document.exitFullscreen?.().catch(() => {});
+  } else {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    showToast("Double-tap for full screen");
   }
 
   const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;

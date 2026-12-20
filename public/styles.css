@@ -131,7 +131,6 @@ body {
   gap: 0;
   max-width: 100%;
   max-height: 100%;
-  perspective: 2200px;
 }
 
 /* Classic Book Proportions on Desktop */
@@ -195,23 +194,23 @@ body {
 
 @keyframes pageTurnNext {
   0% {
-    opacity: 0.78;
-    transform: rotateY(-4deg) translateX(14px);
+    opacity: 0.85;
+    transform: translateX(12px);
   }
   100% {
     opacity: 1;
-    transform: rotateY(0deg) translateX(0);
+    transform: translateX(0);
   }
 }
 
 @keyframes pageTurnPrev {
   0% {
-    opacity: 0.78;
-    transform: rotateY(4deg) translateX(-14px);
+    opacity: 0.85;
+    transform: translateX(-12px);
   }
   100% {
     opacity: 1;
-    transform: rotateY(0deg) translateX(0);
+    transform: translateX(0);
   }
 }
 
