@@ -255,8 +255,8 @@ body {
 }
 
 .cover-emblem {
-  width: 42px;
-  height: 42px;
+  width: 0.5in;
+  height: 0.5in;
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 8px;

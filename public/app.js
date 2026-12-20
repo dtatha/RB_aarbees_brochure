@@ -260,11 +260,8 @@ function paginateAll() {
           flushPage();
           currentTitle = sec.title;
           currentKicker = sec.kicker || "";
-          if (sec.kicker) {
-            queue.unshift({ type: "kicker", text: `${sec.kicker} (CONT.)` });
-          }
           if (split.tail) {
-            queue.splice(sec.kicker ? 1 : 0, 0, { type: "para", text: split.tail });
+            queue.unshift({ type: "para", text: split.tail });
           }
           continue;
         }
@@ -288,12 +285,6 @@ function paginateAll() {
         flushPage();
         currentTitle = sec.title;
         currentKicker = sec.kicker || "";
-        if (sec.kicker && next.type !== "kicker") {
-          const contKicker = { type: "kicker", text: `${sec.kicker} (CONT.)` };
-          currentBlocks.push(contKicker);
-          currentSourceIds.push(sec.id);
-          body.appendChild(renderBlockElement(contKicker));
-        }
         queue.unshift({ ...next, spaced: false });
       }
     }
