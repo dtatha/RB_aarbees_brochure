@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rima's Odissi Rangapravesh — Interactive Ebook Brochure</title>
+  <title>Rima's Odissi Rangapravesh — Digital Brochure</title>
   <meta name="description" content="Interactive ebook-style recital brochure for Rima Bhattacharjee's Odissi Rangapravesh under Guru Smt. Supradipta Datta, Kalaangan School of Odissi." />
   <meta property="og:title" content="Rima's Odissi Rangapravesh — Digital Brochure" />
   <meta property="og:description" content="Explore the repertoire, lineage, Guru, Disciple, and acknowledgments in this interactive Odissi Rangapravesh ebook brochure." />
@@ -14,34 +14,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=4" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Reader Bar -->
+    <!-- Minimalist Top Bar -->
     <header class="topbar" role="banner">
       <div class="topbar-left">
-        <button id="toc-toggle" class="icon-btn" type="button" aria-label="Toggle table of contents" aria-expanded="false" aria-controls="toc-drawer" title="Contents (T)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="toc-toggle" class="icon-btn" type="button" aria-label="Table of contents" aria-expanded="false" aria-controls="toc-drawer" title="Contents (T)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="15" y2="18" />
           </svg>
-          <span class="btn-label">Contents</span>
         </button>
-        <div class="brand">
-          <span class="brand-kicker">Odissi Rangapravesh</span>
-          <h1 class="brand-title">Rima Bhattacharjee</h1>
-        </div>
-      </div>
-
-      <div class="topbar-center" aria-live="polite">
-        <span id="page-indicator" class="page-indicator">Page 1 of 19</span>
+        <h1 class="brand-title">Rima’s Odissi Rangapravesh</h1>
       </div>
 
       <div class="topbar-right">
-        <button id="mode-toggle" class="icon-btn hide-mobile" type="button" aria-label="Toggle spread or single page view" title="Toggle Two-Page Spread">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="mode-toggle" class="icon-btn hide-mobile" type="button" aria-label="Toggle spread or single page view" title="Two-Page Spread">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
@@ -49,45 +41,25 @@
         </button>
 
         <button id="zoom-toggle" class="icon-btn" type="button" aria-label="Cycle text size" title="Text Size (Z)">
-          <span style="font-family:var(--font-serif);font-weight:700;font-size:14px;line-height:1;">Aa</span>
+          <span class="aa-glyph">Aa</span>
           <span id="zoom-label" class="btn-label">100%</span>
         </button>
 
-        <button id="reader-toggle" class="icon-btn" type="button" aria-label="Open accessible text reader" title="Text Reader View (R)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
-          <span class="btn-label">Read Text</span>
-        </button>
-
-        <a id="pdf-download" class="icon-btn accent-btn" href="/downloads/rima-odissi-rangapravesh-brochure.pdf" download="Rima-Odissi-Rangapravesh-Brochure.pdf" title="Download PDF">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a id="pdf-download" class="icon-btn" href="/downloads/rima-odissi-rangapravesh-brochure.pdf" download="Rima-Odissi-Rangapravesh-Brochure.pdf" aria-label="Download PDF" title="Download PDF">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span class="btn-label">PDF</span>
         </a>
 
         <button id="share-btn" class="icon-btn" type="button" aria-label="Share brochure link" title="Share">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="18" cy="5" r="3" />
             <circle cx="6" cy="12" r="3" />
             <circle cx="18" cy="19" r="3" />
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-          </svg>
-        </button>
-
-        <button id="fullscreen-toggle" class="icon-btn hide-mobile" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 3 21 3 21 9" />
-            <polyline points="9 21 3 21 3 15" />
-            <line x1="21" y1="3" x2="14" y2="10" />
-            <line x1="3" y1="21" x2="10" y2="14" />
           </svg>
         </button>
       </div>
@@ -97,8 +69,8 @@
     <aside id="toc-drawer" class="toc-drawer" aria-label="Table of Contents" aria-hidden="true">
       <div class="toc-header">
         <div>
-          <p class="toc-eyebrow">Digital Booklet</p>
-          <h2 class="toc-title">Table of Contents</h2>
+          <p class="toc-eyebrow">Digital Brochure</p>
+          <h2 class="toc-title">Contents</h2>
         </div>
         <button id="toc-close" class="icon-btn" type="button" aria-label="Close table of contents">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -107,7 +79,7 @@
           </svg>
         </button>
       </div>
-      <nav id="toc-list" class="toc-list" aria-label="Brochure pages"></nav>
+      <nav id="toc-list" class="toc-list" aria-label="Brochure sections"></nav>
       <div class="toc-footer">
         <a href="https://aarbees.org" target="_blank" rel="noopener noreferrer" class="portfolio-link">
           Visit Artist Portfolio &rarr; aarbees.org
@@ -119,59 +91,31 @@
     <!-- Main Book Stage -->
     <main class="book-stage" id="book-stage" tabindex="0" aria-label="Ebook brochure viewer">
       <button id="prev-btn" class="nav-arrow nav-prev" type="button" aria-label="Previous page">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6" />
         </svg>
       </button>
 
       <div id="book-viewport" class="book-viewport">
-        <div id="book-spread" class="book-spread" data-zoom="1">
-          <!-- Pages rendered dynamically by app.js -->
-        </div>
+        <div id="book-spread" class="book-spread"></div>
       </div>
 
       <button id="next-btn" class="nav-arrow nav-next" type="button" aria-label="Next page">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="9 18 15 12 9 6" />
         </svg>
       </button>
     </main>
 
-    <!-- Bottom Progress & Scrubber -->
+    <!-- Quiet Bottom Progress Bar -->
     <footer class="bottombar" role="contentinfo">
-      <div class="scrubber-wrap">
-        <input id="page-scrubber" class="page-scrubber" type="range" min="1" max="19" value="1" aria-label="Jump to page" />
-        <div id="page-pills" class="page-pills" aria-label="Page quick navigation"></div>
-      </div>
-      <div class="footer-meta">
-        <span>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys or swipe to turn pages</span>
-        <span class="dot-sep" aria-hidden="true">&middot;</span>
-        <a href="https://aarbees.org" target="_blank" rel="noopener noreferrer">aarbees.org</a>
-      </div>
+      <input id="page-scrubber" class="page-scrubber" type="range" min="1" max="19" value="1" aria-label="Jump to page" />
+      <span id="page-indicator" class="page-indicator" aria-live="polite">1 / 19</span>
     </footer>
-
-    <!-- Accessible Text Reader Modal -->
-    <dialog id="reader-modal" class="reader-modal" aria-labelledby="reader-modal-title">
-      <div class="reader-modal-inner">
-        <div class="reader-modal-header">
-          <div>
-            <p class="toc-eyebrow">Reflowable Text Edition</p>
-            <h2 id="reader-modal-title" class="reader-modal-title">Brochure Text</h2>
-          </div>
-          <button id="reader-close" class="icon-btn" type="button" aria-label="Close text reader">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
-        <div id="reader-content" class="reader-content"></div>
-      </div>
-    </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </div>
 
-  <script type="module" src="/app.js?v=4"></script>
+  <script type="module" src="/app.js?v=5"></script>
 </body>
 </html>

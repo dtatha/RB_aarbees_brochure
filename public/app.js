@@ -15,7 +15,6 @@ const els = {
   bookSpread: document.getElementById("book-spread"),
   pageIndicator: document.getElementById("page-indicator"),
   pageScrubber: document.getElementById("page-scrubber"),
-  pagePills: document.getElementById("page-pills"),
   prevBtn: document.getElementById("prev-btn"),
   nextBtn: document.getElementById("next-btn"),
   modeToggle: document.getElementById("mode-toggle"),
@@ -27,12 +26,7 @@ const els = {
   tocDrawer: document.getElementById("toc-drawer"),
   tocBackdrop: document.getElementById("toc-backdrop"),
   tocList: document.getElementById("toc-list"),
-  readerToggle: document.getElementById("reader-toggle"),
-  readerClose: document.getElementById("reader-close"),
-  readerModal: document.getElementById("reader-modal"),
-  readerContent: document.getElementById("reader-content"),
   shareBtn: document.getElementById("share-btn"),
-  fullscreenToggle: document.getElementById("fullscreen-toggle"),
   toast: document.getElementById("toast")
 };
 
@@ -42,7 +36,7 @@ function showToast(message) {
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => {
     els.toast.hidden = true;
-  }, 2400);
+  }, 2200);
 }
 
 function getEffectiveMode() {
@@ -213,6 +207,7 @@ function paginateAll() {
         sourceId: sec.id,
         label: sec.label,
         title: sec.title,
+        theme: sec.theme || "dark",
         image: sec.image,
         alt: sec.alt
       });
@@ -337,6 +332,7 @@ function renderBook() {
     figure.style.margin = "0";
 
     if (pageObj.kind === "image") {
+      figure.classList.add(pageObj.theme === "light" ? "theme-light" : "theme-dark");
       const img = document.createElement("img");
       img.src = pageObj.image;
       img.alt = pageObj.alt;
@@ -353,19 +349,24 @@ function renderBook() {
       }
       const footer = document.createElement("div");
       footer.className = "text-page-footer";
-      footer.innerHTML = `<span>Rima's Odissi Rangapravesh</span><span>${pageObj.page} / ${total}</span>`;
+      footer.innerHTML = `<span>Rima’s Odissi Rangapravesh</span><span>${pageObj.page} / ${total}</span>`;
       figure.appendChild(body);
       figure.appendChild(footer);
     }
 
+    // Natural book tap-left / tap-right page turning
+    figure.addEventListener("click", (e) => {
+      const rect = figure.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.3) stepPage(-1);
+      else if (relX > 0.7) stepPage(1);
+    });
+
     els.bookSpread.appendChild(figure);
   });
 
-  if (visible.length === 2) {
-    els.pageIndicator.textContent = `Pages ${visible[0]}–${visible[1]} of ${total}`;
-  } else {
-    els.pageIndicator.textContent = `Page ${visible[0]} of ${total} · ${pages[visible[0] - 1].label}`;
-  }
+  els.pageIndicator.textContent =
+    visible.length === 2 ? `${visible[0]}–${visible[1]} / ${total}` : `${visible[0]} / ${total}`;
 
   els.pageScrubber.max = String(total);
   els.pageScrubber.value = String(state.currentPage);
@@ -375,9 +376,6 @@ function renderBook() {
   els.zoomLabel.textContent = `${Math.round(scale * 100)}%`;
 
   const activeSources = new Set(visible.map((n) => pages[n - 1].sourceId));
-  document.querySelectorAll(".page-pill").forEach((pill) => {
-    pill.classList.toggle("active", activeSources.has(pill.dataset.sourceId));
-  });
   document.querySelectorAll(".toc-item").forEach((item) => {
     item.classList.toggle("active", activeSources.has(item.dataset.sourceId));
   });
@@ -414,7 +412,6 @@ function stepPage(delta) {
 function buildNavigation() {
   const sections = state.data.pages;
   els.tocList.innerHTML = "";
-  els.pagePills.innerHTML = "";
 
   sections.forEach((sec, idx) => {
     const thumbSrc = sec.image || sec.thumb;
@@ -434,50 +431,6 @@ function buildNavigation() {
       closeToc();
     });
     els.tocList.appendChild(btn);
-
-    const pill = document.createElement("button");
-    pill.type = "button";
-    pill.className = "page-pill";
-    pill.dataset.sourceId = sec.id;
-    pill.textContent = sec.label;
-    pill.addEventListener("click", () => goToSource(sec.id));
-    els.pagePills.appendChild(pill);
-  });
-
-  els.readerContent.innerHTML = "";
-  sections.forEach((sec, idx) => {
-    const block = document.createElement("article");
-    block.className = "reader-page-block";
-    block.id = `reader-${sec.id}`;
-
-    const kicker = document.createElement("div");
-    kicker.className = "reader-page-kicker";
-    kicker.textContent = `${idx + 1}. ${sec.label}`;
-    block.appendChild(kicker);
-
-    const h3 = document.createElement("h3");
-    h3.textContent = sec.title;
-    block.appendChild(h3);
-
-    sec.sections.forEach((sub) => {
-      if (sub.heading && sub.heading !== sec.title) {
-        const h4 = document.createElement("h4");
-        h4.textContent = sub.sub ? `${sub.heading} — ${sub.sub}` : sub.heading;
-        block.appendChild(h4);
-      }
-      (sub.paragraphs || []).forEach((text) => {
-        const para = document.createElement("p");
-        para.textContent = text;
-        block.appendChild(para);
-      });
-      if (sub.credits) {
-        const creditsPara = document.createElement("p");
-        creditsPara.textContent = sub.credits.map(([k, v]) => `${k}: ${v}`).join(" · ");
-        block.appendChild(creditsPara);
-      }
-    });
-
-    els.readerContent.appendChild(block);
   });
 }
 
@@ -504,15 +457,7 @@ function cycleTextSize() {
     if (match) state.currentPage = match.page;
   }
   renderBook();
-  showToast(`Text size ${Math.round(getTextScale() * 100)}% (${state.paginatedPages.length} pages)`);
-}
-
-function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.().catch(() => {});
-  } else {
-    document.exitFullscreen?.().catch(() => {});
-  }
+  showToast(`Text size ${Math.round(getTextScale() * 100)}%`);
 }
 
 function bindEvents() {
@@ -529,7 +474,6 @@ function bindEvents() {
   });
 
   els.zoomToggle.addEventListener("click", cycleTextSize);
-  els.fullscreenToggle.addEventListener("click", toggleFullscreen);
 
   els.tocToggle.addEventListener("click", () => {
     if (els.tocDrawer.classList.contains("open")) closeToc();
@@ -537,18 +481,6 @@ function bindEvents() {
   });
   els.tocClose.addEventListener("click", closeToc);
   els.tocBackdrop.addEventListener("click", closeToc);
-
-  els.readerToggle.addEventListener("click", () => {
-    els.readerModal.showModal();
-    const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
-    if (activeSourceId) {
-      document.getElementById(`reader-${activeSourceId}`)?.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-  els.readerClose.addEventListener("click", () => els.readerModal.close());
-  els.readerModal.addEventListener("click", (e) => {
-    if (e.target === els.readerModal) els.readerModal.close();
-  });
 
   els.shareBtn.addEventListener("click", async () => {
     const shareUrl = window.location.href;
@@ -561,19 +493,18 @@ function bindEvents() {
         });
         return;
       } catch {
-        // User cancelled or share unsupported
+        // Cancelled or unsupported
       }
     }
     try {
       await navigator.clipboard.writeText(shareUrl);
-      showToast("Brochure link copied to clipboard");
+      showToast("Link copied");
     } catch {
-      showToast("Copy URL from your browser address bar");
+      showToast("Copy URL from address bar");
     }
   });
 
   window.addEventListener("keydown", (e) => {
-    if (els.readerModal.open) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") {
       e.preventDefault();
       stepPage(1);
@@ -592,10 +523,6 @@ function bindEvents() {
       els.tocDrawer.classList.contains("open") ? closeToc() : openToc();
     } else if (e.key.toLowerCase() === "z") {
       cycleTextSize();
-    } else if (e.key.toLowerCase() === "f") {
-      toggleFullscreen();
-    } else if (e.key.toLowerCase() === "r") {
-      els.readerToggle.click();
     }
   });
 
@@ -611,7 +538,7 @@ function bindEvents() {
     if (e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       stepPage(dx < 0 ? 1 : -1);
     }
   }, { passive: true });
@@ -644,5 +571,5 @@ async function init() {
 
 init().catch((err) => {
   console.error(err);
-  showToast("Could not load brochure data");
+  showToast("Could not load brochure");
 });
