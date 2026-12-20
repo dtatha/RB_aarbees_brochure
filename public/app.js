@@ -1,11 +1,12 @@
 const SPREAD_BREAKPOINT = 960;
-const ZOOM_LEVELS = [1, 1.25, 1.5];
+const TEXT_SCALES = [1, 1.15, 1.3, 1.5];
 
 const state = {
   data: null,
+  paginatedPages: [],
   currentPage: 1,
   mode: window.innerWidth >= SPREAD_BREAKPOINT ? "spread" : "single",
-  zoomIndex: 0,
+  scaleIndex: 0,
   direction: "next"
 };
 
@@ -48,11 +49,253 @@ function getEffectiveMode() {
   return window.innerWidth < SPREAD_BREAKPOINT ? "single" : state.mode;
 }
 
-function getVisiblePages(pageNum, totalPages) {
-  if (getEffectiveMode() === "single") {
-    return [pageNum];
+function getTextScale() {
+  return TEXT_SCALES[state.scaleIndex];
+}
+
+function measurePageBox() {
+  const probe = document.createElement("div");
+  probe.className = "book-page book-page-text";
+  probe.style.position = "fixed";
+  probe.style.left = "-9999px";
+  probe.style.top = "0";
+  probe.style.visibility = "hidden";
+  probe.style.setProperty("--text-scale", String(getTextScale()));
+
+  const body = document.createElement("div");
+  body.className = "text-page-body";
+  const footer = document.createElement("div");
+  footer.className = "text-page-footer";
+  footer.innerHTML = "<span>Rima's Odissi Rangapravesh</span><span>1</span>";
+
+  probe.appendChild(body);
+  probe.appendChild(footer);
+  document.body.appendChild(probe);
+
+  const rect = body.getBoundingClientRect();
+  return { probe, body, maxHeight: rect.height || 520 };
+}
+
+function buildSectionBlocks(sectionData) {
+  const blocks = [];
+  if (sectionData.kicker) {
+    blocks.push({ type: "kicker", text: sectionData.kicker });
   }
-  // Book binding layout: Page 1 (Cover) solo, then [2,3], [4,5], [6,7], then Page 8 (Back Cover) solo
+
+  for (const sec of sectionData.sections) {
+    if (sec.heading && sec.items) {
+      blocks.push({ type: "heading", text: sec.heading });
+      for (const item of sec.items) {
+        blocks.push({ type: "repertoire-item", name: item.name, sub: item.sub });
+      }
+      continue;
+    }
+
+    if (sec.heading) {
+      blocks.push({ type: "heading", text: sec.heading, sub: sec.sub || "" });
+    }
+    for (const p of sec.paragraphs) {
+      blocks.push({ type: "para", text: p });
+    }
+    if (sec.credits) {
+      blocks.push({ type: "rule" });
+      blocks.push({ type: "credits", rows: sec.credits });
+      blocks.push({ type: "rule-dark" });
+    }
+  }
+  return blocks;
+}
+
+function renderBlockElement(block) {
+  if (block.type === "kicker") {
+    const p = document.createElement("p");
+    p.className = "text-kicker";
+    p.textContent = block.text;
+    return p;
+  }
+  if (block.type === "heading") {
+    const wrap = document.createElement("div");
+    const h = document.createElement("h3");
+    h.className = "text-heading";
+    h.textContent = block.text;
+    wrap.appendChild(h);
+    if (block.sub) {
+      const sub = document.createElement("div");
+      sub.className = "text-sub";
+      sub.textContent = block.sub;
+      wrap.appendChild(sub);
+    }
+    return wrap;
+  }
+  if (block.type === "para") {
+    const p = document.createElement("p");
+    p.className = "text-para";
+    p.textContent = block.text;
+    return p;
+  }
+  if (block.type === "rule") {
+    const hr = document.createElement("hr");
+    hr.className = "text-rule";
+    return hr;
+  }
+  if (block.type === "rule-dark") {
+    const hr = document.createElement("hr");
+    hr.className = "text-rule-dark";
+    return hr;
+  }
+  if (block.type === "credits") {
+    const div = document.createElement("div");
+    div.className = "text-credits";
+    for (const [k, v] of block.rows) {
+      const row = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = `${k}: `;
+      row.appendChild(strong);
+      row.appendChild(document.createTextNode(v));
+      div.appendChild(row);
+    }
+    return div;
+  }
+  if (block.type === "repertoire-item") {
+    const div = document.createElement("div");
+    div.className = "text-repertoire-item";
+    const name = document.createElement("div");
+    name.className = "text-repertoire-name";
+    name.textContent = block.name;
+    const sub = document.createElement("div");
+    sub.className = "text-sub";
+    sub.textContent = block.sub;
+    div.appendChild(name);
+    div.appendChild(sub);
+    return div;
+  }
+  return document.createElement("div");
+}
+
+function splitParagraphToFit(bodyEl, maxHeight, text) {
+  const words = text.split(/\s+/);
+  let low = 1;
+  let high = words.length;
+  let best = 0;
+
+  const temp = document.createElement("p");
+  temp.className = "text-para";
+  bodyEl.appendChild(temp);
+
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    temp.textContent = words.slice(0, mid).join(" ");
+    if (bodyEl.scrollHeight <= maxHeight + 1) {
+      best = mid;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+
+  bodyEl.removeChild(temp);
+  if (best <= 0) return null;
+  return {
+    head: words.slice(0, best).join(" "),
+    tail: words.slice(best).join(" ")
+  };
+}
+
+function paginateAll() {
+  if (!state.data) return;
+  const { probe, body, maxHeight } = measurePageBox();
+  const result = [];
+
+  for (const sec of state.data.pages) {
+    if (sec.kind === "image") {
+      result.push({
+        kind: "image",
+        sourceId: sec.id,
+        label: sec.label,
+        title: sec.title,
+        image: sec.image,
+        alt: sec.alt
+      });
+      continue;
+    }
+
+    const queue = buildSectionBlocks(sec);
+    let currentBlocks = [];
+    let part = 1;
+
+    const flushPage = () => {
+      if (currentBlocks.length === 0) return;
+      result.push({
+        kind: "text",
+        sourceId: sec.id,
+        label: part === 1 ? sec.label : `${sec.label} (${part})`,
+        title: sec.title,
+        kicker: sec.kicker,
+        blocks: currentBlocks
+      });
+      currentBlocks = [];
+      body.innerHTML = "";
+      part += 1;
+    };
+
+    while (queue.length > 0) {
+      const next = queue.shift();
+      const el = renderBlockElement(next);
+      body.appendChild(el);
+
+      if (body.scrollHeight <= maxHeight + 1) {
+        currentBlocks.push(next);
+        continue;
+      }
+
+      body.removeChild(el);
+
+      if (next.type === "para" && currentBlocks.length > 0) {
+        const split = splitParagraphToFit(body, maxHeight, next.text);
+        if (split && split.head.length > 20) {
+          currentBlocks.push({ type: "para", text: split.head });
+          flushPage();
+          if (sec.kicker) {
+            queue.unshift({ type: "kicker", text: `${sec.kicker} (CONT.)` });
+          }
+          if (split.tail) {
+            queue.splice(sec.kicker ? 1 : 0, 0, { type: "para", text: split.tail });
+          }
+          continue;
+        }
+      }
+
+      if (currentBlocks.length === 0) {
+        if (next.type === "para") {
+          const split = splitParagraphToFit(body, maxHeight, next.text);
+          if (split && split.head) {
+            currentBlocks.push({ type: "para", text: split.head });
+            flushPage();
+            if (split.tail) queue.unshift({ type: "para", text: split.tail });
+            continue;
+          }
+        }
+        currentBlocks.push(next);
+        flushPage();
+      } else {
+        flushPage();
+        if (sec.kicker && next.type !== "kicker") {
+          currentBlocks.push({ type: "kicker", text: `${sec.kicker} (CONT.)` });
+          body.appendChild(renderBlockElement(currentBlocks[0]));
+        }
+        queue.unshift(next);
+      }
+    }
+
+    flushPage();
+  }
+
+  document.body.removeChild(probe);
+  state.paginatedPages = result.map((p, idx) => ({ ...p, page: idx + 1 }));
+}
+
+function getVisiblePages(pageNum, totalPages) {
+  if (getEffectiveMode() === "single") return [pageNum];
   if (pageNum === 1) return [1];
   if (pageNum === totalPages && totalPages % 2 === 0) return [totalPages];
   const left = pageNum % 2 === 0 ? pageNum : pageNum - 1;
@@ -68,11 +311,13 @@ function parseHashPage(totalPages) {
 }
 
 function renderBook() {
-  if (!state.data) return;
-  const pages = state.data.pages;
+  const pages = state.paginatedPages;
+  if (!pages.length) return;
   const total = pages.length;
+  state.currentPage = Math.max(1, Math.min(total, state.currentPage));
   const visible = getVisiblePages(state.currentPage, total);
   const effectiveMode = getEffectiveMode();
+  const scale = getTextScale();
 
   els.bookSpread.classList.remove("turn-next", "turn-prev", "is-spread", "is-single");
   void els.bookSpread.offsetWidth;
@@ -91,43 +336,57 @@ function renderBook() {
     }
     figure.style.margin = "0";
 
-    const img = document.createElement("img");
-    img.src = pageObj.image;
-    img.alt = pageObj.alt;
-    img.loading = "eager";
-    img.draggable = false;
+    if (pageObj.kind === "image") {
+      const img = document.createElement("img");
+      img.src = pageObj.image;
+      img.alt = pageObj.alt;
+      img.loading = "eager";
+      img.draggable = false;
+      figure.appendChild(img);
+    } else {
+      figure.classList.add("book-page-text");
+      figure.style.setProperty("--text-scale", String(scale));
+      const body = document.createElement("div");
+      body.className = "text-page-body";
+      for (const block of pageObj.blocks) {
+        body.appendChild(renderBlockElement(block));
+      }
+      const footer = document.createElement("div");
+      footer.className = "text-page-footer";
+      footer.innerHTML = `<span>Rima's Odissi Rangapravesh</span><span>${pageObj.page} / ${total}</span>`;
+      figure.appendChild(body);
+      figure.appendChild(footer);
+    }
 
-    figure.appendChild(img);
     els.bookSpread.appendChild(figure);
   });
 
-  // Update indicator & scrubber
   if (visible.length === 2) {
     els.pageIndicator.textContent = `Pages ${visible[0]}–${visible[1]} of ${total}`;
   } else {
     els.pageIndicator.textContent = `Page ${visible[0]} of ${total} · ${pages[visible[0] - 1].label}`;
   }
 
+  els.pageScrubber.max = String(total);
   els.pageScrubber.value = String(state.currentPage);
   els.prevBtn.disabled = visible[0] <= 1;
   els.nextBtn.disabled = visible[visible.length - 1] >= total;
   els.modeLabel.textContent = effectiveMode === "spread" ? "Spread" : "Single";
+  els.zoomLabel.textContent = `${Math.round(scale * 100)}%`;
 
-  // Update pills & TOC active states
+  const activeSources = new Set(visible.map((n) => pages[n - 1].sourceId));
   document.querySelectorAll(".page-pill").forEach((pill) => {
-    const p = Number(pill.dataset.page);
-    pill.classList.toggle("active", visible.includes(p));
+    pill.classList.toggle("active", activeSources.has(pill.dataset.sourceId));
   });
   document.querySelectorAll(".toc-item").forEach((item) => {
-    const p = Number(item.dataset.page);
-    item.classList.toggle("active", visible.includes(p));
+    item.classList.toggle("active", activeSources.has(item.dataset.sourceId));
   });
 
   history.replaceState(null, "", `#page=${state.currentPage}`);
 }
 
 function goToPage(targetPage, direction = null) {
-  const total = state.data.pages.length;
+  const total = state.paginatedPages.length;
   const clamped = Math.max(1, Math.min(total, targetPage));
   if (clamped === state.currentPage && direction === null) return;
   state.direction = direction || (clamped >= state.currentPage ? "next" : "prev");
@@ -135,8 +394,13 @@ function goToPage(targetPage, direction = null) {
   renderBook();
 }
 
+function goToSource(sourceId) {
+  const match = state.paginatedPages.find((p) => p.sourceId === sourceId);
+  if (match) goToPage(match.page);
+}
+
 function stepPage(delta) {
-  const total = state.data.pages.length;
+  const total = state.paginatedPages.length;
   const visible = getVisiblePages(state.currentPage, total);
   if (delta > 0) {
     const nextTarget = visible[visible.length - 1] + 1;
@@ -148,68 +412,69 @@ function stepPage(delta) {
 }
 
 function buildNavigation() {
-  const pages = state.data.pages;
-  els.pageScrubber.max = String(pages.length);
-
+  const sections = state.data.pages;
   els.tocList.innerHTML = "";
   els.pagePills.innerHTML = "";
 
-  pages.forEach((p) => {
-    // TOC item
+  sections.forEach((sec, idx) => {
+    const thumbSrc = sec.image || sec.thumb;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "toc-item";
-    btn.dataset.page = String(p.page);
+    btn.dataset.sourceId = sec.id;
     btn.innerHTML = `
-      <img class="toc-thumb" src="${p.image}" alt="" loading="lazy" />
+      <img class="toc-thumb" src="${thumbSrc}" alt="" loading="lazy" />
       <div class="toc-item-meta">
-        <span class="toc-item-num">Page ${p.page}</span>
-        <span class="toc-item-title">${p.title}</span>
+        <span class="toc-item-num">Section ${idx + 1}</span>
+        <span class="toc-item-title">${sec.title}</span>
       </div>
     `;
     btn.addEventListener("click", () => {
-      goToPage(p.page);
+      goToSource(sec.id);
       closeToc();
     });
     els.tocList.appendChild(btn);
 
-    // Bottom quick pill
     const pill = document.createElement("button");
     pill.type = "button";
     pill.className = "page-pill";
-    pill.dataset.page = String(p.page);
-    pill.textContent = `${p.page}. ${p.label}`;
-    pill.addEventListener("click", () => goToPage(p.page));
+    pill.dataset.sourceId = sec.id;
+    pill.textContent = sec.label;
+    pill.addEventListener("click", () => goToSource(sec.id));
     els.pagePills.appendChild(pill);
   });
 
-  // Build accessible text reader content
   els.readerContent.innerHTML = "";
-  pages.forEach((p) => {
+  sections.forEach((sec, idx) => {
     const block = document.createElement("article");
     block.className = "reader-page-block";
-    block.id = `reader-${p.id}`;
+    block.id = `reader-${sec.id}`;
 
     const kicker = document.createElement("div");
     kicker.className = "reader-page-kicker";
-    kicker.textContent = `Page ${p.page} · ${p.label}`;
+    kicker.textContent = `${idx + 1}. ${sec.label}`;
     block.appendChild(kicker);
 
     const h3 = document.createElement("h3");
-    h3.textContent = p.title;
+    h3.textContent = sec.title;
     block.appendChild(h3);
 
-    p.sections.forEach((sec) => {
-      if (sec.heading && sec.heading !== p.title) {
+    sec.sections.forEach((sub) => {
+      if (sub.heading && sub.heading !== sec.title) {
         const h4 = document.createElement("h4");
-        h4.textContent = sec.heading;
+        h4.textContent = sub.sub ? `${sub.heading} — ${sub.sub}` : sub.heading;
         block.appendChild(h4);
       }
-      sec.paragraphs.forEach((text) => {
+      (sub.paragraphs || []).forEach((text) => {
         const para = document.createElement("p");
         para.textContent = text;
         block.appendChild(para);
       });
+      if (sub.credits) {
+        const creditsPara = document.createElement("p");
+        creditsPara.textContent = sub.credits.map(([k, v]) => `${k}: ${v}`).join(" · ");
+        block.appendChild(creditsPara);
+      }
     });
 
     els.readerContent.appendChild(block);
@@ -230,11 +495,16 @@ function closeToc() {
   els.tocBackdrop.hidden = true;
 }
 
-function cycleZoom() {
-  state.zoomIndex = (state.zoomIndex + 1) % ZOOM_LEVELS.length;
-  const z = ZOOM_LEVELS[state.zoomIndex];
-  els.bookSpread.dataset.zoom = String(z);
-  els.zoomLabel.textContent = `${Math.round(z * 100)}%`;
+function cycleTextSize() {
+  const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
+  state.scaleIndex = (state.scaleIndex + 1) % TEXT_SCALES.length;
+  paginateAll();
+  if (activeSourceId) {
+    const match = state.paginatedPages.find((p) => p.sourceId === activeSourceId);
+    if (match) state.currentPage = match.page;
+  }
+  renderBook();
+  showToast(`Text size ${Math.round(getTextScale() * 100)}% (${state.paginatedPages.length} pages)`);
 }
 
 function toggleFullscreen() {
@@ -258,7 +528,7 @@ function bindEvents() {
     renderBook();
   });
 
-  els.zoomToggle.addEventListener("click", cycleZoom);
+  els.zoomToggle.addEventListener("click", cycleTextSize);
   els.fullscreenToggle.addEventListener("click", toggleFullscreen);
 
   els.tocToggle.addEventListener("click", () => {
@@ -270,8 +540,10 @@ function bindEvents() {
 
   els.readerToggle.addEventListener("click", () => {
     els.readerModal.showModal();
-    const activePage = state.data.pages[state.currentPage - 1];
-    document.getElementById(`reader-${activePage.id}`)?.scrollIntoView({ behavior: "smooth" });
+    const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
+    if (activeSourceId) {
+      document.getElementById(`reader-${activeSourceId}`)?.scrollIntoView({ behavior: "smooth" });
+    }
   });
   els.readerClose.addEventListener("click", () => els.readerModal.close());
   els.readerModal.addEventListener("click", (e) => {
@@ -289,7 +561,7 @@ function bindEvents() {
         });
         return;
       } catch {
-        // User cancelled or share unsupported; fall back to clipboard
+        // User cancelled or share unsupported
       }
     }
     try {
@@ -300,7 +572,6 @@ function bindEvents() {
     }
   });
 
-  // Keyboard navigation
   window.addEventListener("keydown", (e) => {
     if (els.readerModal.open) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") {
@@ -314,13 +585,13 @@ function bindEvents() {
       goToPage(1, "prev");
     } else if (e.key === "End") {
       e.preventDefault();
-      goToPage(state.data.pages.length, "next");
+      goToPage(state.paginatedPages.length, "next");
     } else if (e.key === "Escape") {
       closeToc();
     } else if (e.key.toLowerCase() === "t") {
       els.tocDrawer.classList.contains("open") ? closeToc() : openToc();
     } else if (e.key.toLowerCase() === "z") {
-      cycleZoom();
+      cycleTextSize();
     } else if (e.key.toLowerCase() === "f") {
       toggleFullscreen();
     } else if (e.key.toLowerCase() === "r") {
@@ -328,7 +599,6 @@ function bindEvents() {
     }
   });
 
-  // Touch swipe navigation
   let touchStartX = 0;
   let touchStartY = 0;
   els.bookStage.addEventListener("touchstart", (e) => {
@@ -338,7 +608,7 @@ function bindEvents() {
   }, { passive: true });
 
   els.bookStage.addEventListener("touchend", (e) => {
-    if (state.zoomIndex !== 0 || e.changedTouches.length !== 1) return;
+    if (e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
@@ -346,15 +616,28 @@ function bindEvents() {
     }
   }, { passive: true });
 
-  window.addEventListener("resize", renderBook);
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
+      paginateAll();
+      if (activeSourceId) {
+        const match = state.paginatedPages.find((p) => p.sourceId === activeSourceId);
+        if (match) state.currentPage = match.page;
+      }
+      renderBook();
+    }, 120);
+  });
 }
 
 async function init() {
   const res = await fetch("/data/brochure.json");
   if (!res.ok) throw new Error(`Failed to load brochure.json (${res.status})`);
   state.data = await res.json();
-  state.currentPage = parseHashPage(state.data.pages.length);
   buildNavigation();
+  paginateAll();
+  state.currentPage = parseHashPage(state.paginatedPages.length);
   bindEvents();
   renderBook();
 }
