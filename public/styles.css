@@ -157,9 +157,15 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0;
+  max-width: 100%;
   transform-origin: center center;
   transition: transform 0.22s ease;
   perspective: 2200px;
+}
+
+.book-spread[data-zoom="1.25"],
+.book-spread[data-zoom="1.5"] {
+  max-width: none;
 }
 
 .book-spread[data-zoom="1.25"] {
@@ -631,8 +637,9 @@ kbd {
   }
 
   .book-page {
-    height: auto;
-    width: min(92vw, calc((100dvh - 175px) * 816 / 1056));
+    width: min(calc(100vw - 24px), calc((100dvh - 175px) * 816 / 1056));
+    height: min(calc((100vw - 24px) * 1056 / 816), calc(100dvh - 175px));
+    max-width: 100%;
   }
 
   .nav-arrow {
