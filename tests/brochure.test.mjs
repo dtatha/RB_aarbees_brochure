@@ -8,11 +8,11 @@ import { createServer } from "../server.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-test("brochure.json defines 8 valid booklet pages with existing assets", () => {
+test("brochure.json defines 21 valid fold pages with existing assets", () => {
   const dataPath = path.join(ROOT, "public/data/brochure.json");
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
-  assert.equal(data.pages.length, 8);
+  assert.equal(data.pages.length, 21);
   assert.ok(data.pdfUrl.startsWith("/downloads/"));
 
   const pdfFile = path.join(ROOT, "public", data.pdfUrl);
@@ -45,7 +45,7 @@ test("HTTP server serves index, healthz, page images, and blocks traversal", asy
     const html = await homeRes.text();
     assert.match(html, /Rima's Odissi Rangapravesh/);
 
-    const imgRes = await fetch(`${baseUrl}/pages/booklet-01.png`);
+    const imgRes = await fetch(`${baseUrl}/pages/fold-01.png`);
     assert.equal(imgRes.status, 200);
     assert.equal(imgRes.headers.get("content-type"), "image/png");
 
@@ -56,6 +56,7 @@ test("HTTP server serves index, healthz, page images, and blocks traversal", asy
     const notFoundRes = await fetch(`${baseUrl}/does-not-exist`);
     assert.equal(notFoundRes.status, 404);
   } finally {
+    server.closeAllConnections?.();
     await new Promise((resolve) => server.close(resolve));
   }
 });

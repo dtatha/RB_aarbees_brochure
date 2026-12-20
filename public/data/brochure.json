@@ -11,51 +11,136 @@
   "pages": [
     {
       "page": 1,
-      "id": "cover",
+      "id": "cover-title",
       "label": "Cover",
       "title": "Welcome to Rima's Odissi Rangapravesh",
-      "image": "/pages/booklet-01.png",
+      "image": "/pages/fold-01.png",
       "theme": "dark",
-      "alt": "Cover page featuring Rima Bhattacharjee in classical Odissi costume and Lord Jagannath emblem with title Welcome to Rima's Odissi Rangapravesh.",
+      "alt": "Cover title fold reading Welcome to Rima's Odissi Rangapravesh.",
       "sections": [
         {
           "heading": "Welcome to Rima's Odissi Rangapravesh",
           "paragraphs": [
-            "Official digital recital brochure for Rima Bhattacharjee's Odissi Rangapravesh — a milestone solo classical dance presentation under the guidance of Guru Smt. Supradipta Datta, Artistic Director of Kalaangan School of Odissi."
+            "Official digital recital brochure for Rima Bhattacharjee's Odissi Rangapravesh under Guru Smt. Supradipta Datta, Artistic Director of Kalaangan School of Odissi."
           ]
         }
       ]
     },
     {
       "page": 2,
-      "id": "repertoire-overview",
-      "label": "Repertoire",
-      "title": "Repertoire — An Evening of Dance",
-      "image": "/pages/booklet-02.png",
-      "theme": "light",
-      "alt": "Repertoire overview page listing six classical Odissi compositions: Mangalacharan Matangi, Pallavi Bageshree, Abhinaya Prana Sangini Re, Pallavi Hansadhwani, Ashtapadi Chandana Charchita, and Mokshya Mangalam Svetasvatara.",
+      "id": "cover-portrait",
+      "label": "Portrait",
+      "title": "Rima Bhattacharjee — Odissi Exponent",
+      "image": "/pages/fold-02.png",
+      "theme": "dark",
+      "alt": "Full-length portrait of Rima Bhattacharjee in red and black classical Odissi costume.",
       "sections": [
         {
-          "heading": "An evening of dance",
+          "heading": "Rima Bhattacharjee",
           "paragraphs": [
-            "1. Mangalacharan — MATANGI",
-            "2. Pallavi — BAGESHREE",
-            "3. Abhinaya — PRANA SANGINI RE",
-            "4. Pallavi — HANSADHWANI",
-            "5. Ashtapadi — CHANDANA CHARCHITA",
-            "6. Mokshya Mangalam — ŚVETĀŚVATARA"
+            "Senior disciple of Guru Smt. Supradipta Datta at Kalaangan School of Odissi."
           ]
         }
       ]
     },
     {
       "page": 3,
-      "id": "the-art-form",
+      "id": "jagannath-emblem",
+      "label": "Emblem",
+      "title": "Lord Jagannath — Sacred Emblem",
+      "image": "/pages/fold-03.png",
+      "theme": "light",
+      "alt": "Traditional Lord Jagannath emblem on warm ivory background.",
+      "sections": [
+        {
+          "heading": "Sacred Offering",
+          "paragraphs": [
+            "Odissi originated as a sacred offering in the temples of Lord Jagannath in Puri, Odisha."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "id": "repertoire-list",
+      "label": "Repertoire",
+      "title": "Repertoire — Program Overview",
+      "image": "/pages/fold-04.png",
+      "theme": "light",
+      "alt": "Repertoire overview listing Mangalacharan, Pallavi Bageshree, Abhinaya Prana Sangini Re, Pallavi Hansadhwani, Ashtapadi Chandana Charchita, and Mokshya Mangalam.",
+      "sections": [
+        {
+          "heading": "Evening Program",
+          "paragraphs": [
+            "1. Mangalacharan (Matangi)",
+            "2. Pallavi (Bageshree)",
+            "3. Abhinaya (Prana Sangini Re)",
+            "4. Pallavi (Hansadhwani)",
+            "5. Ashtapadi (Chandana Charchita)",
+            "6. Mokshya Mangalam (Śvetāśvatara)"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "id": "guru-intro",
+      "label": "Guru Intro",
+      "title": "Guru — Smt. Supradipta Datta",
+      "image": "/pages/fold-05.png",
+      "theme": "dark",
+      "alt": "Guru Smt. Supradipta Datta and disciple Rima Bhattacharjee in classical Odissi pose.",
+      "sections": [
+        {
+          "heading": "Guru Smt. Supradipta Datta",
+          "paragraphs": [
+            "Artistic Director, Kalaangan School of Odissi."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "id": "disciple-intro",
+      "label": "Disciple Intro",
+      "title": "Disciple — Rima Bhattacharjee",
+      "image": "/pages/fold-06.png",
+      "theme": "dark",
+      "alt": "Disciple Rima Bhattacharjee in green and magenta Odissi costume.",
+      "sections": [
+        {
+          "heading": "Disciple Rima Bhattacharjee",
+          "paragraphs": [
+            "Classical Odissi dancer presenting her solo Rangapravesh."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "id": "art-form-cover",
       "label": "The Art Form",
       "title": "The Art Form — Odissi",
-      "image": "/pages/booklet-03.png",
+      "image": "/pages/fold-07.png",
+      "theme": "dark",
+      "alt": "The Art Form Odissi title panel with Rima Bhattacharjee in Tribhangi posture.",
+      "sections": [
+        {
+          "heading": "The Art Form: Odissi",
+          "paragraphs": [
+            "A classical dance tradition steeped in over two millennia of history from Odisha, India."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "id": "ancient-tradition",
+      "label": "Tradition",
+      "title": "An Ancient Tradition",
+      "image": "/pages/fold-08.png",
       "theme": "light",
-      "alt": "The Art Form Odissi page detailing An Ancient Tradition and The Language of Odissi.",
+      "alt": "An Ancient Tradition fold describing the history of Odissi from Mahari temple dancers to modern revival.",
       "sections": [
         {
           "heading": "An Ancient Tradition",
@@ -63,7 +148,18 @@
             "Odissi is one of the 8 Indian classical dance forms of India. Hailing from the coastal state of Odisha in Eastern India, Odissi is a classical dance tradition steeped in over two millennia of history. Originally performed as a sacred offering in the temples of Lord Jagannath, the art form evolved through the Mahari (temple dancer) and Gotipua traditions before being reconstructed for the modern stage by legendary gurus and scholars.",
             "For centuries the Maharis, temple dancers of the Jagannath Temple in Puri, offered Odissi as devotion. In the 1950s, Gurus including Kelucharan Mohapatra, Pankaj Charan Das, Deba Prasad Das, and Mayadhar Raut revived and shaped the dance for the stage, and it was recognised as a classical art form in 1964."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "id": "language-of-odissi",
+      "label": "Language",
+      "title": "The Language of Odissi",
+      "image": "/pages/fold-09.png",
+      "theme": "light",
+      "alt": "The Language of Odissi fold explaining Chauka, Tribhangi, Nritta, Nritya, and Natya.",
+      "sections": [
         {
           "heading": "The Language of Odissi",
           "paragraphs": [
@@ -74,22 +170,49 @@
       ]
     },
     {
-      "page": 4,
-      "id": "guru",
+      "page": 10,
+      "id": "guru-portrait",
       "label": "Guru",
       "title": "Guru — Smt. Supradipta Datta",
-      "image": "/pages/booklet-04.png",
+      "image": "/pages/fold-10.png",
       "theme": "dark",
-      "alt": "Guru page featuring Smt. Supradipta Datta, Artistic Director of Kalaangan School of Odissi.",
+      "alt": "Guru Smt. Supradipta Datta title fold with photo.",
       "sections": [
         {
-          "heading": "About the Guru — Smt. Supradipta Datta",
+          "heading": "Smt. Supradipta Datta",
           "paragraphs": [
-            "Artistic Director, Kalaangan School of Odissi.",
+            "Artistic Director, Kalaangan School of Odissi."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "id": "about-the-guru",
+      "label": "About Guru",
+      "title": "About the Guru",
+      "image": "/pages/fold-11.png",
+      "theme": "light",
+      "alt": "About the Guru biography of Smt. Supradipta Datta.",
+      "sections": [
+        {
+          "heading": "About the Guru",
+          "paragraphs": [
             "Supradipta is one of the senior most disciples of the renowned Odissi artist and Kendriya Sangeet Natak Akademi Awardee Guru Smt. Aloka Kanungo. Her skills in Odissi have been further enhanced by the guidance of legendary maestros like Padmabibhushan Late Guru Kelucharan Mohapatra, Guru Manoranjan Pradhan, Guru Ratikanta Mohapatra and Padmashree Guru Dr. Aruna Mohanty.",
             "As a dancer Supradipta has performed in various prestigious festivals in India including the Khajuraho Festival, the Konarak Festival, the Puri Beach Festival. Supradipta moved to U.S.A in 1997. Along with obtaining her Masters' degree in Finance, she has continued to perform all around the U.S.A in prestigious events like the 1st Odissi World Conference (at Washington D.C.), the North American Bengali Conference (NABC), and the North American Odissi Conference. She continues to perform, choreograph and collaborate with other renowned artists for various cultural shows."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "id": "kalaangan-school",
+      "label": "Kalaangan",
+      "title": "Kalaangan School of Odissi",
+      "image": "/pages/fold-12.png",
+      "theme": "light",
+      "alt": "Kalaangan School of Odissi history and lotus motif.",
+      "sections": [
         {
           "heading": "Kalaangan School of Odissi",
           "paragraphs": [
@@ -99,22 +222,50 @@
       ]
     },
     {
-      "page": 5,
-      "id": "disciple",
+      "page": 13,
+      "id": "disciple-portrait",
       "label": "Disciple",
       "title": "Disciple — Rima Bhattacharjee",
-      "image": "/pages/booklet-05.png",
+      "image": "/pages/fold-13.png",
       "theme": "dark",
-      "alt": "Disciple page featuring Rima Bhattacharjee, her Kathak and Odissi training, and performance journey.",
+      "alt": "Disciple Rima Bhattacharjee title fold with dance photo.",
       "sections": [
         {
-          "heading": "About the Disciple — Rima Bhattacharjee",
+          "heading": "Rima Bhattacharjee",
+          "paragraphs": [
+            "Senior student of Kalaangan School of Odissi."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "id": "about-the-disciple",
+      "label": "About Disciple",
+      "title": "About the Disciple",
+      "image": "/pages/fold-14.png",
+      "theme": "light",
+      "alt": "About the Disciple fold detailing Rima's Kathak and Odissi journey.",
+      "sections": [
+        {
+          "heading": "About the Disciple",
           "paragraphs": [
             "Rima is one of the senior students of Kalaangan School of Odissi.",
             "Rima's journey in classical Indian dance began at the age of four, with rigorous training in Kathak under Guru Mrs. Nandini Bhattacharya in Lucknow Gharana. Over the next sixteen years, she immersed herself in the intricate rhythms, expressive storytelling, and refined technique that define the Kathak tradition. As her professional career later led her across continents, Rima discovered and embraced the classical dance form of Odissi under the mentorship of Guru Smt. Supradipta Datta.",
             "Over the past eight years, Rima has performed Odissi extensively with arts and cultural organizations across the United States, including as the first Odissi soloist featured at Dance Source Houston's Mind The Gap dance event. She was also selected to perform at the Artist Lab at the Odyssey Odissi 2025 conference."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "id": "training-performance",
+      "label": "Training",
+      "title": "Training & Performance",
+      "image": "/pages/fold-15.png",
+      "theme": "light",
+      "alt": "Training and Performance fold detailing NHSDA, workshops, and community outreach.",
+      "sections": [
         {
           "heading": "Training & Performance",
           "paragraphs": [
@@ -126,53 +277,64 @@
       ]
     },
     {
-      "page": 6,
-      "id": "repertoire-part-1",
-      "label": "Repertoire I",
-      "title": "Repertoire · Part One",
-      "image": "/pages/booklet-06.png",
+      "page": 16,
+      "id": "repertoire-fold-1",
+      "label": "Pieces 1–2",
+      "title": "Mangalacharan & Pallavi (Bageshree)",
+      "image": "/pages/fold-16.png",
       "theme": "light",
-      "alt": "Repertoire Part One detailing Mangalacharan Matangi, Pallavi Bageshree, and Abhinaya Prana Sangini Re.",
+      "alt": "Repertoire details for Mangalacharan Matangi and Pallavi Bageshree.",
       "sections": [
         {
           "heading": "Mangalacharan — MATANGI",
           "paragraphs": [
             "This is an invocatory item through which the dancer offers her devotion to Goddess Matangi and prays for an auspicious beginning. She describes the beauty and valor of the Mahavidya. She also offers salutations to Mother Earth, the Gods, the Gurus and the audience.",
-            "Raga: Raagmalika · Taal: Talmalika · Music: Shri Pradeep Kumar Das · Choreography: Guru Kelucharan Mohapatra (Namami), Guru Ratikant Mohapatra (Matangi)"
+            "Raag: Raagmalika · Taal: Talmalika · Music: Shri Pradeep Kumar Das · Choreography: Guru Kelucharan Mohapatra (Namami), Guru Ratikant Mohapatra (Matangi)"
           ]
         },
         {
           "heading": "Pallavi — BAGESHREE",
           "paragraphs": [
             "A non-interpretive composition demonstrates all the quintessential aspects of Odissi in the innovative format of a jugma-dwanda, a conversation between the dancer and the musicians.",
-            "Raga: Bageshree · Taal: Ekataali · Music: Pt. Raghunath Panigrahi · Choreography: Guru Kelucharan Mohapatra"
+            "Raag: Bageshree · Taal: Ekataali · Music: Pt. Raghunath Panigrahi · Choreography: Guru Kelucharan Mohapatra"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "id": "repertoire-fold-2",
+      "label": "Pieces 3–4",
+      "title": "Abhinaya & Pallavi (Hansadhwani)",
+      "image": "/pages/fold-17.png",
+      "theme": "light",
+      "alt": "Repertoire details for Abhinaya Prana Sangini Re and Pallavi Hansadhwani.",
+      "sections": [
         {
           "heading": "Abhinaya — PRANA SANGINI RE",
           "paragraphs": [
             "In this expression-based composition Radha narrates to her friends an encounter with Krishna who dressed as a girl to play a prank on her.",
             "Raga: Averika · Taal: Aditaal · Music: Pt. Balakrushna Das · Choreography: Guru Kelucharan Mohapatra"
           ]
-        }
-      ]
-    },
-    {
-      "page": 7,
-      "id": "repertoire-part-2",
-      "label": "Repertoire II",
-      "title": "Repertoire · Part Two",
-      "image": "/pages/booklet-07.png",
-      "theme": "light",
-      "alt": "Repertoire Part Two detailing Pallavi Hansadhwani, Ashtapadi Chandana Charchita, and Mokshya Mangalam Svetasvatara.",
-      "sections": [
+        },
         {
           "heading": "Pallavi — HANSADHWANI",
           "paragraphs": [
             "An elaboration of both music and abstract dance, this composition enables the dancer to trace multiple patterns of the music that is multilayered in dimensions of rhythm and speed through intricate footwork and complex movements.",
             "Raga: Hansadhwani · Taal: Talamalika · Music: Pt. Bhubaneswar Mishra · Choreography: Guru Kelucharan Mohapatra"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "id": "repertoire-fold-3",
+      "label": "Pieces 5–6",
+      "title": "Ashtapadi & Mokshya Mangalam",
+      "image": "/pages/fold-18.png",
+      "theme": "light",
+      "alt": "Repertoire details for Ashtapadi Chandana Charchita and Mokshya Mangalam Svetasvatara.",
+      "sections": [
         {
           "heading": "Ashtapadi — CHANDANA CHARCHITA",
           "paragraphs": [
@@ -190,20 +352,53 @@
       ]
     },
     {
-      "page": 8,
-      "id": "gratitude",
+      "page": 19,
+      "id": "gratitude-cover",
       "label": "Gratitude",
       "title": "With Gratitude — Thank You",
-      "image": "/pages/booklet-08.png",
+      "image": "/pages/fold-19.png",
       "theme": "dark",
-      "alt": "With Gratitude closing page with Rima Bhattacharjee's thank you note, photograph, and lotus illustration.",
+      "alt": "With Gratitude Thank you title fold with dancer photo.",
       "sections": [
         {
-          "heading": "Thank you",
+          "heading": "With Gratitude — Thank You",
+          "paragraphs": [
+            "Closing acknowledgments from Rima Bhattacharjee."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "id": "gratitude-gurus",
+      "label": "Thanks I",
+      "title": "Gratitude to Audience & Gurus",
+      "image": "/pages/fold-20.png",
+      "theme": "light",
+      "alt": "Thank you note to audience, Kathak Guru Smt. Nandini Bhattacharya, Odissi Guru Supradipta Datta, and mentors.",
+      "sections": [
+        {
+          "heading": "Audience, Gurus & Mentors",
           "paragraphs": [
             "I want to thank you all for coming and supporting me on this important step in my dance career. You have taken the time from your busy schedules to be here and bless me in my efforts tonight, for which I will forever be grateful.",
             "I want to thank my first (Kathak) Guru, Smt. Nandini Bhattacharya. She introduced me to the art of dance and her guidance helped me fall in love with the dance. I want to thank my Odissi guru, Supradipta Datta, for coaching and guiding me in understanding Odissi, and ultimately helping me be worthy of this Rangapravesh ceremony.",
-            "My heartfelt gratitude to Dr. Kaustavi Sarkar and Pompi Mukherjee for their guidance and mentorship.",
+            "My heartfelt gratitude to Dr. Kaustavi Sarkar and Pompi Mukherjee for their guidance and mentorship."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "id": "gratitude-family",
+      "label": "Thanks II",
+      "title": "Gratitude to Family & Friends",
+      "image": "/pages/fold-21.png",
+      "theme": "light",
+      "alt": "Thank you note to family Dr. Tathagata De, Oishi De, Pico, Suparna Paul, and Dr. Suparna Sarkar-Banerjee with lotus illustration.",
+      "sections": [
+        {
+          "heading": "Family & Friends",
+          "paragraphs": [
             "I want to thank my husband Dr. Tathagata De, my daughter Oishi \"Igloo\" De, and my fur baby Pico from the bottom of my heart for being the pillars of my strength. In addition to my family, I also want to thank my best friend Suparna Paul and my dance-sister Dr. Suparna Sarkar-Banerjee for their incredible support, hours of counseling, and their trust in me. Without all these people, today genuinely would not have been possible."
           ]
         }
