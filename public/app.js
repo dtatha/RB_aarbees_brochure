@@ -1,5 +1,44 @@
 const SPREAD_BREAKPOINT = 960;
 const TEXT_SCALES = [1, 1.15, 1.3, 1.5];
+const LANG = document.body.dataset.lang === "bn" ? "bn" : "en";
+const BROCHURE_URL = document.body.dataset.brochureUrl || "/data/brochure.json?v=6";
+
+const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function fmtNum(n) {
+  const str = String(n);
+  return LANG === "bn" ? str.replace(/\d/g, (d) => BN_DIGITS[Number(d)]) : str;
+}
+
+const UI =
+  LANG === "bn"
+    ? {
+        section: "অধ্যায়",
+        spread: "দুই পাতা",
+        single: "এক পাতা",
+        pageSingle: (p, t) => `পৃষ্ঠা ${fmtNum(p)} / ${fmtNum(t)}`,
+        pageSpread: (a, b, t) => `পৃষ্ঠা ${fmtNum(a)}–${fmtNum(b)} / ${fmtNum(t)}`,
+        fullScreenOn: "পূর্ণ পর্দা · বেরোতে দুবার ট্যাপ করুন",
+        fullScreenOff: "পূর্ণ পর্দার জন্য দুবার ট্যাপ করুন",
+        textSize: (pct) => `লেখার মাপ ${fmtNum(pct)}%`,
+        linkCopied: "লিঙ্ক কপি হয়েছে",
+        copyFallback: "অ্যাড্রেস বার থেকে লিঙ্ক কপি করুন",
+        loadError: "পুস্তিকা লোড করা যায়নি",
+        shareText: "রিমার ওড়িশি রঙ্গপ্রবেশ — ডিজিটাল পুস্তিকা"
+      }
+    : {
+        section: "Section",
+        spread: "Spread",
+        single: "Single",
+        pageSingle: (p, t) => `Page ${p} of ${t}`,
+        pageSpread: (a, b, t) => `Pages ${a}–${b} of ${t}`,
+        fullScreenOn: "Full screen · Double-tap to exit",
+        fullScreenOff: "Double-tap for full screen",
+        textSize: (pct) => `Text size ${pct}%`,
+        linkCopied: "Link copied",
+        copyFallback: "Copy URL from address bar",
+        loadError: "Could not load brochure",
+        shareText: "Rima's Odissi Rangapravesh — Interactive Brochure"
+      };
 
 const state = {
   data: null,
@@ -392,7 +431,10 @@ function renderBook() {
 
     if (pageObj.kind === "cover") {
       figure.classList.add("book-page-cover");
+      const altHref = LANG === "bn" ? "/" : "/bn/";
+      const altLabel = LANG === "bn" ? "EN" : "বাংলা";
       figure.innerHTML = `
+        <a class="cover-lang-pill" href="${altHref}">${altLabel}</a>
         <div class="cover-top">
           <img class="cover-emblem" src="${pageObj.emblem}" alt="" />
           <p class="cover-kicker">${pageObj.kicker}</p>
@@ -404,6 +446,9 @@ function renderBook() {
           <img src="${pageObj.image}" alt="${pageObj.alt}" draggable="false" />
         </div>
       `;
+      figure.querySelector(".cover-lang-pill")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
     } else if (pageObj.kind === "hero") {
       figure.classList.add("book-page-hero");
       figure.innerHTML = `
@@ -456,14 +501,16 @@ function renderBook() {
   });
 
   els.pageIndicator.textContent =
-    visible.length === 2 ? `${visible[0]}–${visible[1]} / ${total}` : `${visible[0]} / ${total}`;
+    visible.length === 2
+      ? `${fmtNum(visible[0])}–${fmtNum(visible[1])} / ${fmtNum(total)}`
+      : `${fmtNum(visible[0])} / ${fmtNum(total)}`;
 
   els.pageScrubber.max = String(total);
   els.pageScrubber.value = String(state.currentPage);
   els.prevBtn.disabled = visible[0] <= 1;
   els.nextBtn.disabled = visible[visible.length - 1] >= total;
-  els.modeLabel.textContent = effectiveMode === "spread" ? "Spread" : "Single";
-  els.zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+  els.modeLabel.textContent = effectiveMode === "spread" ? UI.spread : UI.single;
+  els.zoomLabel.textContent = `${fmtNum(Math.round(scale * 100))}%`;
 
   const activeSources = new Set();
   visible.forEach((n) => {
@@ -486,7 +533,9 @@ function goToPage(targetPage, direction = null) {
   renderBook();
   const visible = getVisiblePages(state.currentPage, total);
   showPageFlipBadge(
-    visible.length === 2 ? `Pages ${visible[0]}–${visible[1]} of ${total}` : `Page ${visible[0]} of ${total}`
+    visible.length === 2
+      ? UI.pageSpread(visible[0], visible[1], total)
+      : UI.pageSingle(visible[0], total)
   );
 }
 
@@ -522,7 +571,7 @@ function buildNavigation() {
     btn.innerHTML = `
       <img class="toc-thumb" src="${thumbSrc}" alt="" loading="lazy" />
       <div class="toc-item-meta">
-        <span class="toc-item-num">Section ${idx + 1}</span>
+        <span class="toc-item-num">${UI.section} ${fmtNum(idx + 1)}</span>
         <span class="toc-item-title">${sec.title}</span>
       </div>
     `;
@@ -554,12 +603,12 @@ function toggleFullScreen() {
 
   if (state.immersive) {
     document.documentElement.requestFullscreen?.().catch(() => {});
-    showToast("Full screen · Double-tap to exit");
+    showToast(UI.fullScreenOn);
   } else {
     if (document.fullscreenElement) {
       document.exitFullscreen?.().catch(() => {});
     }
-    showToast("Double-tap for full screen");
+    showToast(UI.fullScreenOff);
   }
 
   const activeSourceId = state.paginatedPages[state.currentPage - 1]?.sourceId;
@@ -582,7 +631,7 @@ function cycleTextSize() {
     if (match) state.currentPage = match.page;
   }
   renderBook();
-  showToast(`Text size ${Math.round(getTextScale() * 100)}%`);
+  showToast(UI.textSize(Math.round(getTextScale() * 100)));
 }
 
 function bindEvents() {
@@ -613,7 +662,7 @@ function bindEvents() {
       try {
         await navigator.share({
           title: state.data.title,
-          text: "Rima's Odissi Rangapravesh — Interactive Brochure",
+          text: UI.shareText,
           url: shareUrl
         });
         return;
@@ -623,9 +672,9 @@ function bindEvents() {
     }
     try {
       await navigator.clipboard.writeText(shareUrl);
-      showToast("Link copied");
+      showToast(UI.linkCopied);
     } catch {
-      showToast("Copy URL from address bar");
+      showToast(UI.copyFallback);
     }
   });
 
@@ -688,7 +737,7 @@ function bindEvents() {
 }
 
 async function init() {
-  const res = await fetch("/data/brochure.json?v=6", { cache: "no-store" });
+  const res = await fetch(BROCHURE_URL, { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load brochure.json (${res.status})`);
   state.data = await res.json();
   buildNavigation();
@@ -714,5 +763,5 @@ async function init() {
 
 init().catch((err) => {
   console.error(err);
-  showToast("Could not load brochure");
+  showToast(UI.loadError);
 });

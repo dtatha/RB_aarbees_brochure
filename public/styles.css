@@ -11,6 +11,15 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+html[lang="bn"] {
+  --font-serif: "Noto Serif Bengali", "Playfair Display", Georgia, serif;
+  --font-sans: "Noto Sans Bengali", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang="bn"] .text-para {
+  line-height: 1.62;
+}
+
 *,
 *::before,
 *::after {
@@ -100,6 +109,19 @@ body {
   font-weight: 700;
   font-size: 14px;
   line-height: 1;
+}
+
+.lang-switch {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #f4f1ec;
+}
+
+.lang-switch:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Book Stage — maximizes page fill */
@@ -222,6 +244,27 @@ body {
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(14px, 2.5vh, 24px) clamp(18px, 4vw, 28px) env(safe-area-inset-bottom, 0px);
+}
+
+.cover-lang-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 16, 20, 0.65);
+  color: rgba(244, 241, 236, 0.88);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.cover-lang-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .cover-top {

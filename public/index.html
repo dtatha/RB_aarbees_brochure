@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=19" />
+  <link rel="stylesheet" href="/styles.css?v=20" />
 </head>
-<body class="is-immersive">
+<body class="is-immersive" data-lang="en" data-brochure-url="/data/brochure.json?v=6">
   <div class="app-shell">
     <!-- Minimalist Top Bar -->
     <header class="topbar" role="banner">
@@ -32,6 +32,8 @@
       </div>
 
       <div class="topbar-right">
+        <a class="icon-btn lang-switch" href="/bn/" aria-label="বাংলা সংস্করণ" title="বাংলা সংস্করণ">বাংলা</a>
+
         <button id="mode-toggle" class="icon-btn hide-mobile" type="button" aria-label="Toggle spread or single page view" title="Two-Page Spread">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -81,6 +83,9 @@
       </div>
       <nav id="toc-list" class="toc-list" aria-label="Brochure sections"></nav>
       <div class="toc-footer">
+        <a href="/bn/" class="portfolio-link" style="margin-bottom:8px;">
+          বাংলা সংস্করণ &rarr;
+        </a>
         <a href="https://aarbees.org" target="_blank" rel="noopener noreferrer" class="portfolio-link">
           Visit Artist Portfolio &rarr; aarbees.org
         </a>
@@ -117,6 +122,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </div>
 
-  <script type="module" src="/app.js?v=19"></script>
+  <script type="module" src="/app.js?v=20"></script>
 </body>
 </html>
