@@ -52,7 +52,7 @@ test("HTTP server serves English & Bengali sites, healthz, page images, and bloc
     assert.equal(bnRes.status, 200);
     const bnHtml = await bnRes.text();
     assert.match(bnHtml, /lang="bn"/);
-    assert.match(bnHtml, /রিমার ওড়িশি রঙ্গপ্রবেশ/);
+    assert.match(bnHtml, /রীমার ওড়িশি রঙ্গপ্রবেশ/);
 
     const bnDataRes = await fetch(`${baseUrl}/bn/data/brochure.json`);
     assert.equal(bnDataRes.status, 200);
