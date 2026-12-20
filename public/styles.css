@@ -16,7 +16,13 @@ html[lang="bn"] {
   --font-sans: "Noto Sans Bengali", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-html[lang="bn"] .text-para {
+html[lang="hi"] {
+  --font-serif: "Noto Serif Devanagari", "Playfair Display", Georgia, serif;
+  --font-sans: "Noto Sans Devanagari", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang="bn"] .text-para,
+html[lang="hi"] .text-para {
   line-height: 1.62;
 }
 
@@ -246,11 +252,17 @@ body {
   padding: clamp(14px, 2.5vh, 24px) clamp(18px, 4vw, 28px) env(safe-area-inset-bottom, 0px);
 }
 
-.cover-lang-pill {
+.cover-lang-pills {
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cover-lang-pill {
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);

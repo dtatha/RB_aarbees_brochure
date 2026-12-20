@@ -1,6 +1,6 @@
 const SPREAD_BREAKPOINT = 960;
 const TEXT_SCALES = [1, 1.15, 1.3, 1.5];
-const LANG = document.body.dataset.lang === "bn" ? "bn" : "en";
+const LANG = ["bn", "hn"].includes(document.body.dataset.lang) ? document.body.dataset.lang : "en";
 const BROCHURE_URL = document.body.dataset.brochureUrl || "/data/brochure.json?v=6";
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -9,36 +9,57 @@ function fmtNum(n) {
   return LANG === "bn" ? str.replace(/\d/g, (d) => BN_DIGITS[Number(d)]) : str;
 }
 
-const UI =
-  LANG === "bn"
-    ? {
-        section: "অধ্যায়",
-        spread: "দুই পাতা",
-        single: "এক পাতা",
-        pageSingle: (p, t) => `পৃষ্ঠা ${fmtNum(p)} / ${fmtNum(t)}`,
-        pageSpread: (a, b, t) => `পৃষ্ঠা ${fmtNum(a)}–${fmtNum(b)} / ${fmtNum(t)}`,
-        fullScreenOn: "পূর্ণ পর্দা · বেরোতে দুবার ট্যাপ করুন",
-        fullScreenOff: "পূর্ণ পর্দার জন্য দুবার ট্যাপ করুন",
-        textSize: (pct) => `লেখার মাপ ${fmtNum(pct)}%`,
-        linkCopied: "লিঙ্ক কপি হয়েছে",
-        copyFallback: "অ্যাড্রেস বার থেকে লিঙ্ক কপি করুন",
-        loadError: "পুস্তিকা লোড করা যায়নি",
-        shareText: "রীমার ওড়িশি রঙ্গপ্রবেশ — ডিজিটাল পুস্তিকা"
-      }
-    : {
-        section: "Section",
-        spread: "Spread",
-        single: "Single",
-        pageSingle: (p, t) => `Page ${p} of ${t}`,
-        pageSpread: (a, b, t) => `Pages ${a}–${b} of ${t}`,
-        fullScreenOn: "Full screen · Double-tap to exit",
-        fullScreenOff: "Double-tap for full screen",
-        textSize: (pct) => `Text size ${pct}%`,
-        linkCopied: "Link copied",
-        copyFallback: "Copy URL from address bar",
-        loadError: "Could not load brochure",
-        shareText: "Rima's Odissi Rangapravesh — Interactive Brochure"
-      };
+const UI_STRINGS = {
+  en: {
+    section: "Section",
+    spread: "Spread",
+    single: "Single",
+    pageSingle: (p, t) => `Page ${p} of ${t}`,
+    pageSpread: (a, b, t) => `Pages ${a}–${b} of ${t}`,
+    fullScreenOn: "Full screen · Double-tap to exit",
+    fullScreenOff: "Double-tap for full screen",
+    textSize: (pct) => `Text size ${pct}%`,
+    linkCopied: "Link copied",
+    copyFallback: "Copy URL from address bar",
+    loadError: "Could not load brochure",
+    shareText: "Rima's Odissi Rangapravesh — Interactive Brochure"
+  },
+  bn: {
+    section: "অধ্যায়",
+    spread: "দুই পাতা",
+    single: "এক পাতা",
+    pageSingle: (p, t) => `পৃষ্ঠা ${fmtNum(p)} / ${fmtNum(t)}`,
+    pageSpread: (a, b, t) => `পৃষ্ঠা ${fmtNum(a)}–${fmtNum(b)} / ${fmtNum(t)}`,
+    fullScreenOn: "পূর্ণ পর্দা · বেরোতে দুবার ট্যাপ করুন",
+    fullScreenOff: "পূর্ণ পর্দার জন্য দুবার ট্যাপ করুন",
+    textSize: (pct) => `লেখার মাপ ${fmtNum(pct)}%`,
+    linkCopied: "লিঙ্ক কপি হয়েছে",
+    copyFallback: "অ্যাড্রেস বার থেকে লিঙ্ক কপি করুন",
+    loadError: "পুস্তিকা লোড করা যায়নি",
+    shareText: "রীমার ওড়িশি রঙ্গপ্রবেশ — ডিজিটাল পুস্তিকা"
+  },
+  hn: {
+    section: "अध्याय",
+    spread: "दो पृष्ठ",
+    single: "एक पृष्ठ",
+    pageSingle: (p, t) => `पृष्ठ ${p} / ${t}`,
+    pageSpread: (a, b, t) => `पृष्ठ ${a}–${b} / ${t}`,
+    fullScreenOn: "पूर्ण स्क्रीन · बाहर आने के लिए दो बार टैप करें",
+    fullScreenOff: "पूर्ण स्क्रीन के लिए दो बार टैप करें",
+    textSize: (pct) => `फ़ॉन्ट आकार ${pct}%`,
+    linkCopied: "लिंक कॉपी हो गया",
+    copyFallback: "एड्रेस बार से लिंक कॉपी करें",
+    loadError: "पुस्तिका लोड नहीं हो सकी",
+    shareText: "रीमा का ओडिसी रंगप्रवेश — डिजिटल पुस्तिका"
+  }
+};
+const UI = UI_STRINGS[LANG];
+
+const LANG_LINKS = [
+  { code: "en", href: "/", label: "EN" },
+  { code: "bn", href: "/bn/", label: "বাংলা" },
+  { code: "hn", href: "/hn/", label: "हिन्दी" }
+];
 
 const state = {
   data: null,
@@ -431,10 +452,11 @@ function renderBook() {
 
     if (pageObj.kind === "cover") {
       figure.classList.add("book-page-cover");
-      const altHref = LANG === "bn" ? "/" : "/bn/";
-      const altLabel = LANG === "bn" ? "EN" : "বাংলা";
+      const pillsHtml = LANG_LINKS.filter((l) => l.code !== LANG)
+        .map((l) => `<a class="cover-lang-pill" href="${l.href}">${l.label}</a>`)
+        .join("");
       figure.innerHTML = `
-        <a class="cover-lang-pill" href="${altHref}">${altLabel}</a>
+        <div class="cover-lang-pills">${pillsHtml}</div>
         <div class="cover-top">
           <img class="cover-emblem" src="${pageObj.emblem}" alt="" />
           <p class="cover-kicker">${pageObj.kicker}</p>
@@ -446,8 +468,10 @@ function renderBook() {
           <img src="${pageObj.image}" alt="${pageObj.alt}" draggable="false" />
         </div>
       `;
-      figure.querySelector(".cover-lang-pill")?.addEventListener("click", (e) => {
-        e.stopPropagation();
+      figure.querySelectorAll(".cover-lang-pill").forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
       });
     } else if (pageObj.kind === "hero") {
       figure.classList.add("book-page-hero");

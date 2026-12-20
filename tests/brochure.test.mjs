@@ -8,8 +8,8 @@ import { createServer } from "../server.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-test("brochure.json and bn/data/brochure.json define 17 borderless sections with existing assets", () => {
-  for (const rel of ["public/data/brochure.json", "public/bn/data/brochure.json"]) {
+test("brochure.json, bn/data/brochure.json, and hn/data/brochure.json define 17 borderless sections with existing assets", () => {
+  for (const rel of ["public/data/brochure.json", "public/bn/data/brochure.json", "public/hn/data/brochure.json"]) {
     const dataPath = path.join(ROOT, rel);
     const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
@@ -47,15 +47,27 @@ test("HTTP server serves English & Bengali sites, healthz, page images, and bloc
     const html = await homeRes.text();
     assert.match(html, /Rima's Odissi Rangapravesh/);
     assert.match(html, /href="\/bn\/"/);
+    assert.match(html, /href="\/hn\/"/);
 
     const bnRes = await fetch(`${baseUrl}/bn/`);
     assert.equal(bnRes.status, 200);
     const bnHtml = await bnRes.text();
     assert.match(bnHtml, /lang="bn"/);
     assert.match(bnHtml, /রীমার ওড়িশি রঙ্গপ্রবেশ/);
+    assert.match(bnHtml, /href="\/hn\/"/);
 
     const bnDataRes = await fetch(`${baseUrl}/bn/data/brochure.json`);
     assert.equal(bnDataRes.status, 200);
+
+    const hnRes = await fetch(`${baseUrl}/hn/`);
+    assert.equal(hnRes.status, 200);
+    const hnHtml = await hnRes.text();
+    assert.match(hnHtml, /lang="hi"/);
+    assert.match(hnHtml, /रीमा का ओडिसी रंगप्रवेश/);
+    assert.match(hnHtml, /href="\/bn\/"/);
+
+    const hnDataRes = await fetch(`${baseUrl}/hn/data/brochure.json`);
+    assert.equal(hnDataRes.status, 200);
 
     const imgRes = await fetch(`${baseUrl}/images/photo-cover.png`);
     assert.equal(imgRes.status, 200);
