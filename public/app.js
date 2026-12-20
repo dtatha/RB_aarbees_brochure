@@ -28,8 +28,19 @@ const els = {
   tocBackdrop: document.getElementById("toc-backdrop"),
   tocList: document.getElementById("toc-list"),
   shareBtn: document.getElementById("share-btn"),
+  pageFlipBadge: document.getElementById("page-flip-badge"),
   toast: document.getElementById("toast")
 };
+
+function showPageFlipBadge(text) {
+  if (!els.pageFlipBadge) return;
+  els.pageFlipBadge.textContent = text;
+  els.pageFlipBadge.classList.add("visible");
+  clearTimeout(showPageFlipBadge._timer);
+  showPageFlipBadge._timer = setTimeout(() => {
+    els.pageFlipBadge.classList.remove("visible");
+  }, 1100);
+}
 
 function showToast(message) {
   els.toast.textContent = message;
@@ -59,16 +70,12 @@ function measurePageBox() {
 
   const body = document.createElement("div");
   body.className = "text-page-body";
-  const footer = document.createElement("div");
-  footer.className = "text-page-footer";
-  footer.innerHTML = "<span>Rima's Odissi Rangapravesh</span><span>1</span>";
 
   probe.appendChild(body);
-  probe.appendChild(footer);
   document.body.appendChild(probe);
 
   const rect = body.getBoundingClientRect();
-  return { probe, body, maxHeight: rect.height || 520 };
+  return { probe, body, maxHeight: rect.height || 560 };
 }
 
 function buildSectionBlocks(sectionData) {
@@ -379,11 +386,7 @@ function renderBook() {
         lotusImg.alt = "";
         body.appendChild(lotusImg);
       }
-      const footer = document.createElement("div");
-      footer.className = "text-page-footer";
-      footer.innerHTML = `<span>Rima’s Odissi Rangapravesh</span><span>${pageObj.page} / ${total}</span>`;
       figure.appendChild(body);
-      figure.appendChild(footer);
     }
 
     // Natural book tap-left / tap-right page turning, with double-tap fullscreen
@@ -443,6 +446,10 @@ function goToPage(targetPage, direction = null) {
   state.direction = direction || (clamped >= state.currentPage ? "next" : "prev");
   state.currentPage = clamped;
   renderBook();
+  const visible = getVisiblePages(state.currentPage, total);
+  showPageFlipBadge(
+    visible.length === 2 ? `Pages ${visible[0]}–${visible[1]} of ${total}` : `Page ${visible[0]} of ${total}`
+  );
 }
 
 function goToSource(sourceId) {

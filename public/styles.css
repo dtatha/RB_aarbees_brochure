@@ -673,6 +673,33 @@ body {
   z-index: 35;
 }
 
+/* Brief fading page-of-page indicator on flip */
+.page-flip-badge {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(18, 18, 22, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(244, 241, 236, 0.9);
+  font-size: 0.76rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 55;
+}
+
+.page-flip-badge.visible {
+  opacity: 1;
+}
+
 /* Toast */
 .toast {
   position: fixed;
