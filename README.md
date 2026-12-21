@@ -1,40 +1,39 @@
-# Rima's Odissi Rangapravesh — Interactive Ebook Brochure
+# Rima’s Odissi Rangapravesh — Digital Ebook Brochure (`brochure.aarbees.org`)
 
-Standalone ebook-style digital brochure for **`brochure.aarbees.org`**, sourced from Canva (`https://canva.link/icyrh8xq5jq5xv4` / design `DAHeTFog6dY`).
+Standalone, borderless ebook-style recital brochure for **`brochure.aarbees.org`**, sourced from Canva (`DAHeTFog6dY`).
+
+## Domain & Repository Map
+
+| Subdomain | Purpose | Local Folder | GitHub Repo | Cloudflare Pages Project |
+|---|---|---|---|---|
+| **`aarbees.org`** | Main Portfolio, Repertoire, Gallery & Artist Studio | `/Users/td/Projects/RB-aarbees-org` | `dtatha/RB_aarbees_org` | `rb-aarbees` |
+| **`brochure.aarbees.org`** | Interactive Rangapravesh Ebook Brochure (`EN` / `বাংলা` / `हिन्दी`) | `/Users/td/Projects/RB-aarbees-brochure` | `dtatha/RB_aarbees_brochure` | `rb-aarbees-brochure` |
+
+## Language Editions
+
+- **English**: [https://brochure.aarbees.org/](https://brochure.aarbees.org/) (`public/index.html`, `public/data/brochure.json`)
+- **Bengali (বাংলা)**: [https://brochure.aarbees.org/bn/](https://brochure.aarbees.org/bn/) (`public/bn/index.html`, `public/bn/data/brochure.json`)
+- **Hindi (हिन्दी)**: [https://brochure.aarbees.org/hn/](https://brochure.aarbees.org/hn/) (`public/hn/index.html`, `public/hn/data/brochure.json`)
 
 ## Features
 
-- **Book Spread & Single-Page Modes**: Two-page open book spread on desktop (with spine shadow and page-turn animation) and automatic single-page mode on mobile/tablet.
-- **Table of Contents Drawer**: Thumbnail index of all 8 booklet pages for instant navigation.
-- **Reflowable Text Reader**: Accessible text edition of every section (Odissi art form, Guru Smt. Supradipta Datta, Disciple Rima Bhattacharjee, Repertoire Parts I & II, Gratitude).
-- **Zoom, Keyboard & Touch Support**: Zoom (`100%` / `125%` / `150%`), `←`/`→` keyboard navigation, touch swipe, URL hash deep-linking (`#page=3`), and print PDF download.
+- **Immersive Full-Screen Book Reader**: Opens edge-to-edge (`is-immersive`); double-tap anywhere to show/hide controls.
+- **Reflowable NYTimes-Style Typography**: `Aa` text-size scaling (`100%`–`150%`) dynamically re-paginates text across pages without horizontal scrolling or clipping.
+- **Desktop Spread & Mobile Single-Page**: Two-page open-book spread on desktop (`>= 960px`) and full-bleed single-page swipe/tap-edge navigation on mobile.
+- **Table of Contents & PDF**: Section thumbnails drawer (`☰`), PDF download (`public/downloads/`), and `#page=N` deep-linking.
 
 ## Local Development & Verification
 
 ```bash
 npm test
 npm run dev
-# Open http://localhost:4322
+# English: http://localhost:4322/
+# Bengali: http://localhost:4322/bn/
+# Hindi:   http://localhost:4322/hn/
 ```
 
-## Hosting on `brochure.aarbees.org`
+## Deployment (Cloudflare Pages)
 
-### Option A: Docker / Dell Wyse (`wyse-docker`) + Cloudflare Tunnel
-
-1. Copy/clone this repo to `/opt/stacks/rb-aarbees-brochure` on `wyse-docker` (ensure `wyse_net` exists).
-2. Run:
-   ```bash
-   docker compose up -d --build
-   ```
-3. In Cloudflare Zero Trust → Tunnels → Public Hostname, add:
-   - **Hostname**: `brochure.aarbees.org`
-   - **Service**: `http://rb-aarbees-brochure:8082`
-
-### Option B: Cloudflare Pages (Direct Static Hosting)
-
-1. Run:
-   ```bash
-   npx wrangler pages project create rb-aarbees-brochure --production-branch=main
-   npm run deploy:cf
-   ```
-2. In Cloudflare Dashboard → Pages → `rb-aarbees-brochure` → Custom domains, add `brochure.aarbees.org`.
+```bash
+npm run deploy:cf
+```
